@@ -18,7 +18,7 @@ export default function CompaniesMarquee({ logos }) {
       >
         {logos.map((logo, i) => (
           <div className="company-card" key={i}>
-            <img src={logo} alt={`company-${i}`} />
+            <img loading="lazy" decoding="async" src={logo} alt={`company-${i}`} />
           </div>
         ))}
       </div>

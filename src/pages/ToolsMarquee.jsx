@@ -13,7 +13,7 @@ export default function ToolsMarquee({ tools = [] }) {
       <div className="tools-track">
         {loopTools.map((tool, index) => (
           <div className="tool-card" key={index}>
-            <img
+            <img decoding="async"
               src={tool.img}
               alt={tool.name}
               className="tool-icon"

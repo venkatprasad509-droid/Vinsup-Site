@@ -361,7 +361,7 @@ export default function Testimonials() {
                     />
                   ) : (
                     <button className="t-vc__thumb" onClick={() => setActiveVideo(i)}>
-                      <img src={getThumbnail(yt.video_url)} alt={yt.name} />
+                      <img loading="lazy" decoding="async" src={getThumbnail(yt.video_url)} alt={yt.name} />
                       <div className="t-vc__fog" />
                       <span className="t-vc__play">
                         <svg viewBox="0 0 24 24" fill="currentColor">

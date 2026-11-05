@@ -210,7 +210,7 @@ export default function PlayBook() {
               e.target.style.boxShadow = "0 4px 12px rgba(0,0,0,0.08)";
             }}
           >
-            <img
+            <img loading="lazy" decoding="async"
               src={getImageUrl(item) || ""}
               alt=""
               style={{ width: "100%", height: "220px", objectFit: "cover" }}

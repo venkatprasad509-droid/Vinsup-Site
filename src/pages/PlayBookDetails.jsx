@@ -211,7 +211,7 @@ export default function PlayBookDetails() {
               className="image-container"
               whileHover={{ scale: 1.02 }}
             >
-              <img
+              <img loading="lazy" decoding="async"
                 src={convertDriveUrl(section.image)}
                 alt=""
                 className="content-image"

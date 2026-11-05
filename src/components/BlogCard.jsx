@@ -18,7 +18,7 @@ export default function BlogCard({ post }) {
     >
       <div className="thumb-wrap">
         {thumb ? (
-          <img src={thumb} alt={post.title} className="card-thumb" onError={(e)=>e.target.style.display='none'} />
+          <img loading="lazy" decoding="async" src={thumb} alt={post.title} className="card-thumb" onError={(e)=>e.target.style.display='none'} />
         ) : (
           <div className="card-thumb placeholder">No image</div>
         )}

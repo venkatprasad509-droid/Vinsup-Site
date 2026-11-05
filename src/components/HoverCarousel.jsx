@@ -17,7 +17,7 @@ export default function HoverCarousel({ images = [] }) {
 
   return (
     <div className="hover-carousel">
-      <img src={images[i]} alt={`preview-${i}`} onError={(e)=>e.target.style.display='none'} />
+      <img loading="lazy" decoding="async" src={images[i]} alt={`preview-${i}`} onError={(e)=>e.target.style.display='none'} />
     </div>
   );
 }

@@ -13,7 +13,7 @@ export default function MentorSection({ mentor }) {
 
         {/* LEFT SIDE — PHOTO */}
         <div className="mentor-left">
-          <img
+          <img loading="lazy" decoding="async"
             src={mentor.photo}
             alt="mentor"
             className="mentor-photo"
@@ -42,7 +42,7 @@ export default function MentorSection({ mentor }) {
             <h4>Companies Worked With</h4>
             <div className="mentor-company-logos">
               {mentor.companies.map((logo, index) => (
-                <img key={index} src={logo} alt="company" />
+                <img loading="lazy" decoding="async" key={index} src={logo} alt="company" />
               ))}
             </div>
           </div>

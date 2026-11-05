@@ -20,7 +20,7 @@ export default function CompaniesMarqueeAnimated({ logos = [] }) {
           >
             {doubled.map((logo, i) => (
               <div className="marquee-card" key={`${row}-${i}`}>
-                <img src={logo} alt="Hiring partner logo" loading="lazy" />
+                <img decoding="async" src={logo} alt="Hiring partner logo" loading="lazy" />
               </div>
             ))}
           </div>

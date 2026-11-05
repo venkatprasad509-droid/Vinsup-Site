@@ -20,7 +20,7 @@ export default function BlogGrid({ posts = [] }) {
             {/* IMAGE */}
             <div className="blog-card-img">
               {thumb ? (
-                <img src={thumb} alt={p.title} />
+                <img loading="lazy" decoding="async" src={thumb} alt={p.title} />
               ) : (
                 <div className="blog-card-placeholder">No Image</div>
               )}

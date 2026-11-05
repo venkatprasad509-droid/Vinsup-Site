@@ -105,7 +105,7 @@ export default function BlogDetails() {
           </button>
 
           <div className="carousel-container">
-            <img
+            <img loading="lazy" decoding="async"
               src={images[current]}
               className="carousel-image"
               alt="blog visual"

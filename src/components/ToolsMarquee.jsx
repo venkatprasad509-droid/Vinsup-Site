@@ -19,7 +19,7 @@ export default function ToolsMarquee({ tools = [] }) {
         {loopTools.map((tool, index) => (
           <div className="tool-card" key={index} aria-hidden={index >= tools.length ? "true" : undefined}>
             {tool.img ? (
-              <img src={tool.img} alt={tool.name} loading="lazy" />
+              <img decoding="async" src={tool.img} alt={tool.name} loading="lazy" />
             ) : (
               <span className="tool-badge" aria-hidden="true">{initials(tool.name)}</span>
             )}

@@ -26,7 +26,7 @@ export default function HeroCarousel({ images = [] }) {
       <div className="hc-inner">
 
         {images.map((item, i) => (
-          <img
+          <img decoding="async"
             key={i}
             src={item.image}     // <-- FIXED HERE
             alt={`slide-${i}`}

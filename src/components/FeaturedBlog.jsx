@@ -24,7 +24,7 @@ export default function FeaturedBlog({ post }) {
       <div className="featured-left">
         {hasImages ? (
           <div className="featured-carousel">
-            <img src={images[index]} alt="blog visual" className="featured-img" />
+            <img loading="lazy" decoding="async" src={images[index]} alt="blog visual" className="featured-img" />
             {images.length > 1 && (
               <>
                 <button className="carousel-nav left" onClick={prev} aria-label="prev">❮</button>

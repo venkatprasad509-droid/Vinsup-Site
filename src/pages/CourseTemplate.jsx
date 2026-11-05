@@ -249,7 +249,7 @@ useEffect(() => {
     {/* LEFT — BIG IMAGE */}
     {trustImage && (
   <div className="proof-image">
-    <img
+    <img loading="lazy" decoding="async"
       className="proof-image1"
       src={trustImage}
       alt={trustImageAlt || `${title} course highlights`}
@@ -583,7 +583,7 @@ useEffect(() => {
       <div className="logo-track">
         {[...COMPANY_LOGOS, ...COMPANY_LOGOS].map((src, i) => (
           <div className="logo-cell" key={`ltr-${i}`}>
-            <img
+            <img decoding="async"
               src={src}
               alt={`Hiring partner ${i + 1}`}
               loading="lazy"
@@ -598,7 +598,7 @@ useEffect(() => {
       <div className="logo-track">
         {[...COMPANY_LOGOS, ...COMPANY_LOGOS].map((src, i) => (
           <div className="logo-cell" key={`rtl-${i}`}>
-            <img
+            <img decoding="async"
               src={src}
               alt={`Hiring partner ${i + 1}`}
               loading="lazy"
@@ -613,7 +613,7 @@ useEffect(() => {
       <div className="logo-track">
         {[...COMPANY_LOGOS, ...COMPANY_LOGOS].map((src, i) => (
           <div className="logo-cell" key={`ltr2-${i}`}>
-            <img
+            <img decoding="async"
               src={src}
               alt={`Hiring partner ${i + 1}`}
               loading="lazy"

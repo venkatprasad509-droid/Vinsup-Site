@@ -102,7 +102,7 @@ useEffect(() => {
                   <article className="rv-card" key={i}>
                     <header className="rv-card-head">
                      {r.photo ? (
-  <img className="rv-avatar-img" src={r.photo} alt={r.name} />
+  <img loading="lazy" decoding="async" className="rv-avatar-img" src={r.photo} alt={r.name} />
 ) : (
   <div className="rv-avatar">{r.name?.charAt(0) || "S"}</div>
 )}

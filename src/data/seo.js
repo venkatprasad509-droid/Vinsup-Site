@@ -10,7 +10,6 @@ export const DEFAULT_OG_IMAGE = `${SITE_URL}/og/vinsup-skill-academy.jpg`;
 export const BUSINESS = {
   name: SITE_NAME,
   phone: "+91-8248826374",
-  phoneAlt: "+91-8870060607",
   email: "vinsupskillacademy@gmail.com",
   street: "148, A B Gopalsamy Koil Street, Sridevi Nagar, Ganapathy",
   locality: "Coimbatore",

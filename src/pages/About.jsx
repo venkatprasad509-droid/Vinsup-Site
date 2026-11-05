@@ -80,7 +80,7 @@ export default function About() {
 
           {/* Right - Image */}
          <div className="about-hero-image">
-  <img src={vinsupBuilding} alt="vinsupskillacademy" />
+  <img loading="lazy" decoding="async" src={vinsupBuilding} alt="vinsupskillacademy" />
 </div>
 
 
@@ -119,7 +119,7 @@ export default function About() {
 
     {/* Story Image */}
     <div className="story-media">
-  <img src={growthImg} alt="Our Story" />
+  <img loading="lazy" decoding="async" src={growthImg} alt="Our Story" />
 </div>
 
 
@@ -212,19 +212,19 @@ export default function About() {
     <div className="group-grid">
 
       <div className="group-card">
-  <img src={vinsupInfotech} alt="Vinsup Info Tech" />
+  <img loading="lazy" decoding="async" src={vinsupInfotech} alt="Vinsup Info Tech" />
 </div>
 
 <div className="group-card">
-  <img src={srbBankers} alt="SRB Bankers" />
+  <img loading="lazy" decoding="async" src={srbBankers} alt="SRB Bankers" />
 </div>
 
 <div className="group-card">
-  <img src={vinolya} alt="Vinolya" />
+  <img loading="lazy" decoding="async" src={vinolya} alt="Vinolya" />
 </div>
 
 <div className="group-card">
-  <img src={ramtel} alt="Ramtel" />
+  <img loading="lazy" decoding="async" src={ramtel} alt="Ramtel" />
 </div>
 
 
@@ -248,7 +248,7 @@ export default function About() {
     >
      {galleryImages.map((img, i) => (
   <div key={i} className="gallery-item">
-    <img src={img} alt={`Campus ${i + 1}`} />
+    <img loading="lazy" decoding="async" src={img} alt={`Campus ${i + 1}`} />
   </div>
 ))}
 

@@ -97,7 +97,7 @@
 
 //         {/* Image */}
 //         <div className={`modal-img-wrap${animDir ? ` slide-${animDir}` : ""}`}>
-//           <img
+//           <img loading="lazy" decoding="async"
 //             key={current}
 //             src={currentPhoto.src}
 //             alt={`Student ${current + 1}`}
@@ -164,7 +164,7 @@
 //         onClick={() => onOpen(photo)}
 //       >
 //         <div className="photo-img-wrap">
-//           <img
+//           <img decoding="async"
 //             src={photo.src}
 //             alt={`Placed Student ${photo.id}`}
 //             loading="lazy"
@@ -343,7 +343,7 @@ function Modal({ photo, photos, onClose }) {
         <div className="modal-counter">{current + 1} / {photos.length}</div>
 
         <div className={`modal-img-wrap${animDir ? ` slide-${animDir}` : ""}`}>
-          <img src={currentPhoto.src} alt="" />
+          <img loading="lazy" decoding="async" src={currentPhoto.src} alt="" />
         </div>
 
         <button className="modal-nav modal-prev" onClick={prev}><IconChevronLeft /></button>
@@ -395,7 +395,7 @@ function PhotoCard({ photo, index, onOpen }) {
         onClick={() => onOpen(photo)}
       >
         <div className="photo-img-wrap">
-          <img
+          <img decoding="async"
             src={photo.src}
             alt=""
             loading={index < 9 ? "eager" : "lazy"}

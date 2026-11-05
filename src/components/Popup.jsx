@@ -31,7 +31,7 @@ export default function Popup() {
     <div className="popup-overlay" onClick={() => setShow(false)}>
       <div className="popup-box" onClick={(e) => e.stopPropagation()}>
         <button className="close-btn" onClick={() => setShow(false)}>✖</button>
-        <img src={image} className="popup-image" alt="Popup Banner" />
+        <img loading="lazy" decoding="async" src={image} className="popup-image" alt="Popup Banner" />
       </div>
     </div>
   );

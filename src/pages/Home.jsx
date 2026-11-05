@@ -671,7 +671,7 @@ export default function Home() {
             <div className="logo-track">
               {[...COMPANY_LOGOS, ...COMPANY_LOGOS].map((src, i) => (
                 <div className="logo-cell" key={`ltr-${i}`}>
-                  <img
+                  <img decoding="async"
                     src={src}
                     alt={`Hiring partner ${i + 1}`}
                     loading="lazy"
@@ -686,7 +686,7 @@ export default function Home() {
             <div className="logo-track">
               {[...COMPANY_LOGOS, ...COMPANY_LOGOS].map((src, i) => (
                 <div className="logo-cell" key={`rtl-${i}`}>
-                  <img
+                  <img decoding="async"
                     src={src}
                     alt={`Hiring partner ${i + 1}`}
                     loading="lazy"
@@ -701,7 +701,7 @@ export default function Home() {
             <div className="logo-track">
               {[...COMPANY_LOGOS, ...COMPANY_LOGOS].map((src, i) => (
                 <div className="logo-cell" key={`ltr2-${i}`}>
-                  <img
+                  <img decoding="async"
                     src={src}
                     alt={`Hiring partner ${i + 1}`}
                     loading="lazy"
@@ -751,7 +751,7 @@ export default function Home() {
 
           {/* ---------- RIGHT COLUMN : IMAGE ---------- */}
           <div className="jrp-right">
-            <img src={steps[activeStep].image} alt={steps[activeStep].title} />
+            <img loading="lazy" decoding="async" src={steps[activeStep].image} alt={steps[activeStep].title} />
           </div>
         </div>
       </section>
