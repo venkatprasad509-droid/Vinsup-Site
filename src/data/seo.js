@@ -92,9 +92,9 @@ export const staticPages = {
     keywords: "vinsup faq"
   },
   "/blog": {
-    title: "Career, Tech & Marketing Blog | Vinsup Skill Academy",
-    description: "Guides and career advice on data science, analytics, full stack development, UI/UX and digital marketing from Vinsup Skill Academy, Coimbatore.",
-    keywords: "tech career blog, data science blog, digital marketing blog"
+    title: "Events & News | Vinsup Skill Academy, Coimbatore",
+    description: "Workshops, certification ceremonies, placement drives, hackathons and celebrations at Vinsup Skill Academy, Ganapathy, Coimbatore.",
+    keywords: "vinsup skill academy events, training institute events coimbatore, placement drive coimbatore, certification ceremony"
   },
   "/playbook": {
     title: "Playbook | Vinsup Skill Academy",

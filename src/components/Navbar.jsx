@@ -105,6 +105,9 @@ export default function Navbar() {
           <Link to="/playbook" className={isActive("/playbook") ? "active" : ""}>
             Play Book
           </Link>
+          <Link to="/blog" className={isActive("/blog") ? "active" : ""}>
+            Events
+          </Link>
           <Link to="/contact" className={isActive("/contact") ? "active" : ""}>
             Contact
           </Link>
@@ -178,6 +181,9 @@ export default function Navbar() {
           </Link> */}
           <Link to="/playbook" className={isActive("/playbook") ? "active" : ""} onClick={() => setOpen(false)}>
             Play Book
+          </Link>
+          <Link to="/blog" className={isActive("/blog") ? "active" : ""} onClick={() => setOpen(false)}>
+            Events
           </Link>
           <Link to="/contact" className={isActive("/contact") ? "active" : ""} onClick={() => setOpen(false)}>
             Contact

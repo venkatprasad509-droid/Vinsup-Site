@@ -70,7 +70,7 @@ export default function Footer() {
             <li><Link to="/about">Our Mission</Link></li>
             <li><Link to="/careers">Careers</Link></li>
             <li><Link to="/training-institute-in-coimbatore">Training Institute in Coimbatore</Link></li>
-            <li><Link to="/blog">Blog</Link></li>
+            <li><Link to="/blog">Events &amp; News</Link></li>
           </ul>
         </div>
 

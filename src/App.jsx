@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { useContext, lazy, Suspense } from "react";
 import { LoadingContext } from "./components/LoadingContext";
 import "./lib/testimonialsCache";
@@ -80,6 +80,7 @@ export default function App() {
           {/* blogs */}
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:slug" element={<BlogDetails />} />
+          <Route path="/events" element={<Navigate to="/blog" replace />} />
           <Route path="/jobs/:id" element={<JobDetails />} />
           <Route path="/apply/:jobId" element={<ApplyJob />} />
 

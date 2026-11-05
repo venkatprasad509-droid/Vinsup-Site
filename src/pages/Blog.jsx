@@ -1,169 +1,177 @@
-// src/pages/Blog.jsx
-import React, { useEffect, useMemo, useState } from "react";
-import FeaturedBlog from "../components/FeaturedBlog";
-import BlogGrid from "../components/BlogGrid";
-import Pagination from "../components/Pagination";
-import Loader from "../components/Loader";
-import "../styles/Blog.css";
-import CustomSelect from "../components/CustomSelect";
+// src/pages/Blog.jsx — "Events & News" listing (URL stays /blog)
+import { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
+import { loadEvents, isUpcoming } from "../lib/eventsFeed";
+import "../styles/Events.css";
 
-/*
-  Replace with your deployed Apps Script /exec URL (if different)
-*/
-const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzVwzboGQdxKjR6V_My4deJNzHjCo5V4sJWvpJK36qxtowqHyOmUPW4Y5CekNPKTMVb/exec?sheet=Blogs";
+const PER_PAGE = 9;
 
-// number of *older* posts to show per page (NOT counting featured)
-const OLDER_PER_PAGE = 9;
-
-function parseAndFormatDate(raw) {
-  if (!raw) return "";
-  if (raw instanceof Date && !isNaN(raw)) {
-    return raw.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
-  }
-  const d = new Date(raw);
-  if (!isNaN(d)) {
-    return d.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
-  }
-  // fallback short substring
-  return String(raw).slice(0, 16);
+function EventCard({ e, big = false }) {
+  const img = e.images[0];
+  return (
+    <Link to={`/blog/${e.slug}`} className={`ev-card${big ? " ev-card--big" : ""}`}>
+      <div className="ev-card-img">
+        {img ? (
+          <img src={img} alt={e.title} loading={big ? "eager" : "lazy"} decoding="async" referrerPolicy="no-referrer" />
+        ) : (
+          <div className="ev-card-noimg" aria-hidden="true">
+            <span>{e.title.slice(0, 1)}</span>
+          </div>
+        )}
+        {e.images.length > 1 && <span className="ev-photos">{e.images.length} photos</span>}
+      </div>
+      <div className="ev-card-body">
+        <div className="ev-card-meta">
+          {e.dateFormatted && <time>{e.dateFormatted}</time>}
+          {e.tags[0] && <span className="ev-chip">{e.tags[0]}</span>}
+        </div>
+        <h3 className="ev-card-title">{e.title}</h3>
+        {e.excerpt && <p className="ev-card-excerpt">{e.excerpt}</p>}
+        <span className="ev-card-more">View event →</span>
+      </div>
+    </Link>
+  );
 }
 
 export default function Blog() {
-  const [blogs, setBlogs] = useState([]);
-  const [loading, setLoading] = useState(true);
-
-  // UI state
-  const [search, setSearch] = useState("");
-  const [selectedTag, setSelectedTag] = useState("");
+  const [events, setEvents] = useState(null);
+  const [failed, setFailed] = useState(false);
+  const [tag, setTag] = useState("");
+  const [q, setQ] = useState("");
   const [page, setPage] = useState(1);
 
   useEffect(() => {
-    let mounted = true;
-    setLoading(true);
-
-    fetch(APPS_SCRIPT_URL)
-      .then((r) => r.json())
-      .then((data) => {
-        if (!mounted) return;
-        const arr = Array.isArray(data) ? data : [];
-        const normalized = arr.map((r, idx) => {
-          const heroArray = Array.isArray(r.heroImages)
-            ? r.heroImages
-            : r.heroImages
-            ? String(r.heroImages).split(",").map(s => s.trim()).filter(Boolean)
-            : [];
-          const tags = (r.tags || r.Tags || "").toString().split(",").map(t => t.trim()).filter(Boolean);
-          const published = String(r.published || r.Published || "").trim().toLowerCase() === "true" || r.published === true;
-          const dateRaw = r.date || r.Date || r.dateRaw || "";
-          return {
-            id: r.id || r.ID || `row-${idx}`,
-            slug: (r.slug || r.Slug || "").toString().trim(),
-            title: r.title || r.Title || "",
-            subtitle: r.subtitle || r.Subtitle || "",
-            excerpt: r.excerpt || r.Excerpt || "",
-            content: r.content || r.Content || "",
-            author: r.author || r.Author || "",
-            dateRaw,
-            dateFormatted: parseAndFormatDate(dateRaw),
-            tags,
-            imageFolderId: r.imageFolderId || r.imageFolder || "",
-            heroImages: heroArray,
-            published
-          };
-        });
-
-        // only published
-        const publishedPosts = normalized.filter(p => p.published);
-
-        // sort by dateRaw if possible (descending)
-        publishedPosts.sort((a, b) => {
-          const da = Date.parse(a.dateRaw) || 0;
-          const db = Date.parse(b.dateRaw) || 0;
-          return db - da;
-        });
-
-        setBlogs(publishedPosts);
-      })
-      .catch((err) => {
-        console.error("Failed loading blogs:", err);
-        setBlogs([]);
-      })
-      .finally(() => setLoading(false));
-
-    return () => mounted = false;
+    let alive = true;
+    loadEvents()
+      .then((list) => alive && setEvents(list))
+      .catch(() => alive && (setFailed(true), setEvents([])));
+    return () => {
+      alive = false;
+    };
   }, []);
 
-  // tags list
   const tags = useMemo(() => {
     const s = new Set();
-    blogs.forEach(b => (b.tags || []).forEach(t => s.add(t)));
-    return Array.from(s).filter(Boolean);
-  }, [blogs]);
+    (events || []).forEach((e) => e.tags.forEach((t) => s.add(t)));
+    return [...s];
+  }, [events]);
 
-  // filtering
   const filtered = useMemo(() => {
-    const q = (search || "").toLowerCase().trim();
-    return blogs.filter(b => {
-      if (selectedTag && !(b.tags || []).includes(selectedTag)) return false;
-      if (!q) return true;
-      const hay = [
-        b.title || "",
-        b.subtitle || "",
-        b.excerpt || "",
-        b.content || "",
-        (b.tags || []).join(" ")
-      ].join(" ").toLowerCase();
-      return hay.includes(q);
+    const query = q.trim().toLowerCase();
+    return (events || []).filter((e) => {
+      if (tag && !e.tags.includes(tag)) return false;
+      if (!query) return true;
+      return [e.title, e.excerpt, e.content, e.tags.join(" "), e.location].join(" ").toLowerCase().includes(query);
     });
-  }, [blogs, search, selectedTag]);
+  }, [events, tag, q]);
 
-  // featured = first filtered post
-  const featured = filtered.length ? filtered[0] : null;
-  const olderAll = filtered.slice(featured ? 1 : 0);
+  const upcoming = filtered.filter(isUpcoming).sort((a, b) => a.date - b.date);
+  const past = filtered.filter((e) => !isUpcoming(e));
+  const [latest, ...rest] = past;
+  const pages = Math.max(1, Math.ceil(rest.length / PER_PAGE));
+  const shown = rest.slice((page - 1) * PER_PAGE, page * PER_PAGE);
 
-  // pagination for older posts
-  const totalPages = Math.max(1, Math.ceil(olderAll.length / OLDER_PER_PAGE));
-  useEffect(() => {
-    if (page > totalPages) setPage(1);
-  }, [totalPages]);
-
-  const pagedOlder = olderAll.slice((page - 1) * OLDER_PER_PAGE, page * OLDER_PER_PAGE);
-
-  if (loading) return <Loader />;
+  useEffect(() => setPage(1), [tag, q]);
 
   return (
-    <main className="blog-page-container">
-      <div className="container inner-container">
-        <h1 className="page-title">Latest Events</h1>
-<div className="blog-search-filter">
-  <input
-    className="search-input"
-    placeholder="Search blogs..."
-    value={search}
-    onChange={(e) => { setSearch(e.target.value); setPage(1); }}
-  />
+    <main className="ev-page">
+      <header className="ev-hero">
+        <div className="ev-wrap">
+          <p className="ev-kicker">Life at Vinsup</p>
+          <h1>Events &amp; News</h1>
+          <p className="ev-lead">
+            Workshops, certification days, placement drives, hackathons and celebrations at our Ganapathy,
+            Coimbatore campus.
+          </p>
+        </div>
+      </header>
 
-  <CustomSelect
-    options={["All categories", ...tags]}
-    value={selectedTag || "All categories"}
-    placeholder="All categories"
-    onChange={(val) => {
-      setSelectedTag(val === "All categories" ? "" : val);
-      setPage(1);
-    }}
-  />
-</div>
+      <div className="ev-wrap">
+        <div className="ev-toolbar">
+          <div className="ev-chips" role="tablist" aria-label="Filter events">
+            <button className={!tag ? "on" : ""} onClick={() => setTag("")}>All</button>
+            {tags.map((t) => (
+              <button key={t} className={tag === t ? "on" : ""} onClick={() => setTag(t)}>
+                {t}
+              </button>
+            ))}
+          </div>
+          <input
+            className="ev-search"
+            type="search"
+            placeholder="Search events…"
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            aria-label="Search events"
+          />
+        </div>
 
+        {events === null && (
+          <div className="ev-grid" aria-busy="true">
+            {[0, 1, 2].map((i) => (
+              <div key={i} className="ev-card ev-skeleton" />
+            ))}
+          </div>
+        )}
 
-        {featured && <FeaturedBlog post={featured} />}
+        {events !== null && filtered.length === 0 && (
+          <p className="ev-empty">
+            {failed
+              ? "Events couldn't load right now. Please refresh in a moment."
+              : "No events found. Try another category or search."}
+          </p>
+        )}
 
-        <h2 className="section-title">Other Events</h2>
+        {upcoming.length > 0 && (
+          <section className="ev-section">
+            <h2 className="ev-h2">Upcoming</h2>
+            <div className="ev-grid">
+              {upcoming.map((e) => (
+                <EventCard key={e.id} e={e} />
+              ))}
+            </div>
+          </section>
+        )}
 
-        <section className="grid-section">
-          <BlogGrid posts={pagedOlder} />
-        </section>
+        {latest && (
+          <section className="ev-section">
+            <h2 className="ev-h2">Latest</h2>
+            <EventCard e={latest} big />
+          </section>
+        )}
 
-        <Pagination page={page} setPage={setPage} totalItems={olderAll.length} perPage={OLDER_PER_PAGE} />
+        {shown.length > 0 && (
+          <section className="ev-section">
+            <h2 className="ev-h2">Past events</h2>
+            <div className="ev-grid">
+              {shown.map((e) => (
+                <EventCard key={e.id} e={e} />
+              ))}
+            </div>
+            {pages > 1 && (
+              <nav className="ev-pager" aria-label="Pages">
+                <button disabled={page === 1} onClick={() => setPage(page - 1)}>← Newer</button>
+                <span>
+                  Page {page} of {pages}
+                </span>
+                <button disabled={page === pages} onClick={() => setPage(page + 1)}>Older →</button>
+              </nav>
+            )}
+          </section>
+        )}
+
+        <aside className="ev-cta">
+          <div>
+            <h2>Want to join the next batch?</h2>
+            <p>Talk to our counsellors about courses, batch timings and placement support.</p>
+          </div>
+          <div className="ev-cta-btns">
+            <Link to="/contact" className="ev-btn">Book a free counselling</Link>
+            <a className="ev-btn ev-btn--ghost" href="https://wa.me/918248826374" target="_blank" rel="noopener noreferrer">
+              WhatsApp us
+            </a>
+          </div>
+        </aside>
       </div>
     </main>
   );
