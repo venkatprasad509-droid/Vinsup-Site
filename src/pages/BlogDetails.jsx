@@ -1,6 +1,6 @@
 // src/pages/BlogDetails.jsx — single event page (URL /blog/:slug)
 import { useEffect, useMemo, useState } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link, useNavigate } from "react-router-dom";
 import { loadEvents, contentBlocks } from "../lib/eventsFeed";
 import { SITE_URL, BUSINESS } from "../data/seo";
 import "../styles/Events.css";
@@ -26,6 +26,13 @@ function setMeta(attr, key, content) {
 
 export default function BlogDetails() {
   const { slug } = useParams();
+  const navigate = useNavigate();
+  // Go back to wherever they came from on our site (keeps their filter/scroll);
+  // if they landed here directly (shared link / Google), go to the events list.
+  const goBack = () => {
+    if (window.history.state && window.history.state.idx > 0) navigate(-1);
+    else navigate("/blog");
+  };
   const [all, setAll] = useState(null);
   const [idx, setIdx] = useState(0);
   const [zoom, setZoom] = useState(false);
@@ -127,9 +134,14 @@ export default function BlogDetails() {
   return (
     <main className="ev-page">
       <article className="ev-wrap ev-detail">
-        <nav className="ev-crumbs" aria-label="Breadcrumb">
-          <Link to="/">Home</Link> / <Link to="/blog">Events &amp; News</Link>
-        </nav>
+        <div className="ev-topbar">
+          <button type="button" className="ev-back" onClick={goBack}>
+            <span aria-hidden="true">←</span> Back to Events
+          </button>
+          <nav className="ev-crumbs" aria-label="Breadcrumb">
+            <Link to="/">Home</Link> / <Link to="/blog">Events &amp; News</Link>
+          </nav>
+        </div>
 
         <header className="ev-detail-head">
           <div className="ev-card-meta">

@@ -65,7 +65,11 @@
 
 /* Detail page */
 .ev-detail { padding-top: 24px; max-width: 900px; }
-.ev-crumbs { font-size: 13px; color: #64748b; margin-bottom: 14px; }
+.ev-topbar { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+.ev-back { display: inline-flex; align-items: center; gap: 8px; background: #fff; color: #00287a; border: 1px solid #c7cfe0; border-radius: 999px; padding: 9px 16px 9px 12px; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 2px 6px rgba(0, 40, 122, .06); }
+.ev-back:hover { background: #00287a; color: #fff; border-color: #00287a; }
+.ev-back span { font-size: 18px; line-height: 1; }
+.ev-crumbs { font-size: 13px; color: #64748b; }
 .ev-crumbs a { color: #00287a; text-decoration: none; }
 .ev-detail-head h1 { font-size: clamp(26px, 4.5vw, 38px); line-height: 1.2; margin: 10px 0 0; font-weight: 800; color: #0f172a; }
 .ev-gallery { margin-top: 22px; }
