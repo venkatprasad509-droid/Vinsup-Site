@@ -20,15 +20,27 @@ export const BUSINESS = {
   lng: 76.97409,
   mapUrl: "https://maps.google.com/?cid=14769707865732957566",
   instagram: "https://www.instagram.com/vinsupskillacademy/",
+  // Our own blog profiles (shown in the footer and listed as official profiles for Google)
+  blogs: [
+    { name: "WordPress", url: "https://vinsupskillacademy.wordpress.com/" },
+    { name: "Blogger", url: "https://vinsupskillacademy.blogspot.com/" },
+    { name: "Medium", url: "https://medium.com/@vinsupskill26" },
+    { name: "Tumblr", url: "https://www.tumblr.com/vinsupskillacademy" },
+    { name: "Reddit", url: "https://www.reddit.com/user/VinsupSkillAcademy/" },
+  ],
   parent: { name: "Vinsup Infotech Pvt Ltd", url: "https://vinsupinfotech.com/" }
 };
 
 // Areas we serve around the Ganapathy campus (used in copy and areaServed schema)
 export const COIMBATORE_AREAS = [
   "Ganapathy", "Gandhipuram", "Saravanampatti", "Peelamedu", "R.S. Puram", "Saibaba Colony",
-  "Thudiyalur", "Kavundampalayam", "Ramanathapuram", "Singanallur", "Hopes College",
-  "Ukkadam", "Town Hall", "Vadavalli", "Kuniyamuthur", "Sulur", "Pollachi", "Mettupalayam", "Tiruppur"
+  "Thudiyalur", "Kavundampalayam"
 ];
+
+// Who checks the career guides before they go live. Shown on every guide.
+// Put a trainer's real name and role here once they have read the guides,
+// e.g. { name: "Priya R.", role: "Data Analytics Trainer" }.
+export const GUIDE_REVIEWER = { name: "the Vinsup Skill Academy training team", role: "" };
 
 // Course pages that are not part of the 2026 deck refresh still get proper meta
 const extraCourses = {
@@ -101,6 +113,11 @@ export const staticPages = {
     description: "Practical playbooks on tools, careers and skills from the Vinsup Skill Academy team in Coimbatore.",
     keywords: "vinsup playbook"
   },
+  "/guides": {
+    title: "Career Guides for IT Jobs | Vinsup Skill Academy, Coimbatore",
+    description: "Free, simple guides from Vinsup Skill Academy, Coimbatore: getting your first IT job, choosing a career, skill roadmaps, interview questions and resume help.",
+    keywords: "it career guides, it jobs for freshers, interview questions for freshers, career roadmap, resume for freshers"
+  },
   "/careers": {
     title: "Careers at Vinsup | Jobs in Coimbatore",
     description: "Open roles at Vinsup Skill Academy and Vinsup Infotech in Coimbatore.",
@@ -136,7 +153,7 @@ export const organizationJsonLd = () => ({
     ...COIMBATORE_AREAS.map((name) => ({ "@type": "Place", name }))
   ],
   parentOrganization: { "@type": "Organization", name: BUSINESS.parent.name, url: BUSINESS.parent.url },
-  sameAs: [BUSINESS.instagram, BUSINESS.parent.url]
+  sameAs: [BUSINESS.instagram, ...BUSINESS.blogs.map((b) => b.url), BUSINESS.parent.url]
 });
 
 const breadcrumb = (items) => ({
@@ -211,6 +228,111 @@ export const courseJsonLd = (slug, course) => {
  * Resolve SEO for a pathname. `runtimeCourses` (browser only) lets hidden/legacy
  * courses that are not in courseSeoBySlug still get a sensible title.
  */
+const businessPlace = () => ({
+  "@type": "Place",
+  name: BUSINESS.name,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: BUSINESS.street,
+    addressLocality: BUSINESS.locality,
+    addressRegion: BUSINESS.region,
+    postalCode: BUSINESS.postalCode,
+    addressCountry: BUSINESS.country
+  }
+});
+
+const businessOrg = () => ({ "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: BUSINESS.name, url: `${SITE_URL}/` });
+
+// Job from the sheet. Google only lists jobs that have a posting date, so it is
+// added when the sheet provides one ("datePosted" column) and never guessed.
+export const jobJsonLd = (job) => {
+  const text = String(job.fullDesc || job.shortDesc || "");
+  const pay = String(job.salary || "").replace(/,/g, "").match(/\d+/g)?.map(Number);
+  const years = String(job.experience || "").match(/\d+/)?.[0];
+  return {
+    "@context": "https://schema.org",
+    "@type": "JobPosting",
+    title: job.title,
+    description: text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/\r?\n/g, "<br>"),
+    identifier: { "@type": "PropertyValue", name: BUSINESS.name, value: String(job.id) },
+    url: abs(`/jobs/${job.id}`),
+    ...(job.datePosted ? { datePosted: job.datePosted } : {}),
+    hiringOrganization: { ...businessOrg(), sameAs: `${SITE_URL}/`, logo: `${SITE_URL}/og/vinsup-logo.png` },
+    jobLocation: String(job.location || "").trim().toLowerCase() === BUSINESS.locality.toLowerCase()
+      ? businessPlace()
+      : { "@type": "Place", address: { "@type": "PostalAddress", addressLocality: job.location, addressCountry: BUSINESS.country } },
+    ...(pay && /per month/i.test(text)
+      ? {
+          baseSalary: {
+            "@type": "MonetaryAmount",
+            currency: "INR",
+            value: { "@type": "QuantitativeValue", minValue: pay[0], maxValue: pay[1] ?? pay[0], unitText: "MONTH" }
+          }
+        }
+      : {}),
+    ...(years
+      ? { experienceRequirements: { "@type": "OccupationalExperienceRequirements", monthsOfExperience: Number(years) * 12 } }
+      : {})
+  };
+};
+
+// Item from the Events sheet: an Event when it has a date and a place, otherwise a news article.
+export const eventJsonLd = (ev) => {
+  const url = abs(`/blog/${ev.slug}`);
+  const image = ev.images.length ? { image: ev.images.slice(0, 3) } : {};
+  if (!ev.date || !ev.location) {
+    return {
+      "@context": "https://schema.org",
+      "@type": "NewsArticle",
+      headline: ev.title,
+      description: ev.excerpt,
+      ...(ev.date ? { datePublished: ev.date.toISOString() } : {}),
+      ...image,
+      author: { "@type": "Organization", name: BUSINESS.name },
+      publisher: { "@type": "Organization", name: BUSINESS.name, url: SITE_URL },
+      mainEntityOfPage: url
+    };
+  }
+  const atCampus = /ganapathy|campus|vinsup/i.test(ev.location);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    name: ev.title,
+    description: ev.excerpt,
+    startDate: ev.date.toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" }),
+    eventStatus: "https://schema.org/EventScheduled",
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    location: atCampus ? businessPlace() : { "@type": "Place", name: ev.location, address: ev.location },
+    organizer: businessOrg(),
+    ...image,
+    url
+  };
+};
+
+// Career guide (src/data/guides): the article, its place in the site and its questions.
+export const guideJsonLd = (guide, path) => [
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: guide.title,
+    description: guide.seo.description,
+    datePublished: guide.published,
+    dateModified: guide.updated,
+    image: DEFAULT_OG_IMAGE,
+    author: businessOrg(),
+    publisher: businessOrg(),
+    mainEntityOfPage: abs(path)
+  },
+  breadcrumb([{ name: "Home", path: "/" }, { name: "Career guides", path: "/guides" }, { name: guide.title, path }]),
+  // FAQ answers may hold [label](link) and **bold**; keep only the plain words.
+  faqJsonLd(
+    (guide.faq || []).map((f) => ({
+      q: f.q,
+      a: f.a.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/\*\*/g, "")
+    }))
+  )
+];
+
 export function getSeoForPath(pathname = "/", runtimeCourses = []) {
   const path = pathname.replace(/\/+$/, "") || "/";
 

@@ -1,5 +1,6 @@
+"use client";
 import React, { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "../lib/router";
 import QuickEnquiry from "../components/QuickEnquiry";
 import HomePopupModal from "../components/HomePopupModal";
 import "./Contact.css";

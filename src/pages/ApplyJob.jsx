@@ -1,5 +1,6 @@
+"use client";
 import React, { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams } from "../lib/router";
 import "./ApplyJob.css";
 
 const WEBAPP_URL =

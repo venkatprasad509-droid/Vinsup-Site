@@ -682,3 +682,22 @@ ul.content-card-text > li:last-child {
     font-size: 14px;
   }
 }
+
+.playbook-more {
+  margin-top: 48px;
+}
+
+.playbook-more h2 {
+  margin-bottom: 12px;
+  font-size: 20px;
+  color: #00287a;
+}
+
+.playbook-more li {
+  margin-bottom: 8px;
+}
+
+.playbook-more a {
+  color: #00287a;
+  text-decoration: underline;
+}

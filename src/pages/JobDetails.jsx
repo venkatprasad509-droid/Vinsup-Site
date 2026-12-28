@@ -1,22 +1,21 @@
+"use client";
 import React, { useEffect, useState, useContext } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link } from "../lib/router";
 import { LoadingContext } from "../components/LoadingContext";
+import { JOBS_API_URL } from "../lib/jobsFeed";
 import "./JobDetails.css";
 
-const API_BASE =
-  "https://script.google.com/macros/s/AKfycbyCf0PeSO60XHV2K0t6O6V_IZDgdjCqtovs4uqoJfLWpSizQwmRWOoaHjF8r75m8XbR/exec";
-
-export default function JobDetails() {
+export default function JobDetails({ initialJob = null }) {
   const { id } = useParams();
   const { setLoading } = useContext(LoadingContext);
 
-  const [job, setJob] = useState(null);
+  const [job, setJob] = useState(initialJob);
   const [error, setError] = useState("");
 
   useEffect(() => {
-    setLoading(true);
+    if (!initialJob) setLoading(true);
 
-    fetch(`${API_BASE}?action=getJobDetail&id=${id}`)
+    fetch(`${JOBS_API_URL}?action=getJobDetail&id=${id}`)
       .then((res) => res.json())
       .then((data) => {
         if (data?.message === "Job not found") {
@@ -25,9 +24,9 @@ export default function JobDetails() {
           setJob(data);
         }
       })
-      .catch(() => setError("Failed to load job details"))
+      .catch(() => !initialJob && setError("Failed to load job details"))
       .finally(() => setLoading(false));
-  }, [id, setLoading]);
+  }, [id, initialJob, setLoading]);
 
   if (error) {
     return (

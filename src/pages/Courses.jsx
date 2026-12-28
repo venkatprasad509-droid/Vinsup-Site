@@ -1,5 +1,6 @@
+"use client";
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "../lib/router";
 import { motion } from "framer-motion";
 
 import courses, { getCourseRouteHref } from "../data/courses";
@@ -79,7 +80,7 @@ const courseFAQs = [
 ];
 
 
-export default function Courses() {
+export default function Courses({ initialBatches }) {
   const [activeFilter, setActiveFilter] = useState("all");
 
   const filteredCourses =
@@ -196,7 +197,7 @@ export default function Courses() {
       ========================== */}
       <section className="courses-upcoming-batches">
         <div className="do5">
-       <UpcomingBatches />
+       <UpcomingBatches initialBatches={initialBatches} />
        </div>
         </section>
       <section className="courses-faq">

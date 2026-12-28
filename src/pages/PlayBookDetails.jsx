@@ -1,4 +1,5 @@
-import { useNavigate, useLocation } from "react-router-dom";
+"use client";
+import { Link, useNavigate } from "../lib/router";
 import { motion } from "framer-motion";
 import {
   IoArrowBack,
@@ -8,24 +9,9 @@ import {
 } from "react-icons/io5";
 import "./PlayBookDetails.css";
 
-export default function PlayBookDetails() {
+// `card` is the article from the sheet; `more` links to the next few articles.
+export default function PlayBookDetails({ card, more = [] }) {
   const navigate = useNavigate();
-  const location = useLocation();
-  const card = location.state?.card;
-
-  if (!card) {
-    return (
-      <div className="no-data-container">
-        <h2>No data found</h2>
-        <button
-          onClick={() => navigate("/playbook")}
-          className="no-data-button"
-        >
-          Back to PlayBook
-        </button>
-      </div>
-    );
-  }
 
   const formatDate = (dateString) => {
     const date = new Date(dateString);
@@ -42,7 +28,7 @@ export default function PlayBookDetails() {
     const match = url.match(/[-\w]{25,}/);
     if (match) {
       const fileId = match[0];
-      return `https://drive.google.com/thumbnail?id=${fileId}&sz=w1000`;
+      return `https://lh3.googleusercontent.com/d/${fileId}=w1000-rj-l85`;
     }
     return url;
   };
@@ -211,7 +197,7 @@ export default function PlayBookDetails() {
               className="image-container"
               whileHover={{ scale: 1.02 }}
             >
-              <img loading="lazy" decoding="async"
+              <img loading="lazy" decoding="async" referrerPolicy="no-referrer"
                 src={convertDriveUrl(section.image)}
                 alt=""
                 className="content-image"
@@ -343,6 +329,19 @@ export default function PlayBookDetails() {
             {renderSummaryCards(card.Description)}
           </div>
         </motion.div>
+      )}
+
+      {more.length > 0 && (
+        <nav className="playbook-more" aria-label="More from PlayBook">
+          <h2>More from PlayBook</h2>
+          <ul>
+            {more.map((a) => (
+              <li key={a.slug}>
+                <Link to={`/playbook/${a.slug}`}>{a.title}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       )}
     </motion.div>
   );

@@ -1,3 +1,6 @@
+"use client";
+import { useNavigate } from "../lib/router";
+import PartnerLogoRows from "../components/PartnerLogoRows";
 import React, { useState, useEffect, useRef } from "react";
 
 import {
@@ -33,9 +36,21 @@ import CompaniesMarqueeAnimated from "../components/CompaniesMarqueeAnimated";
 import UpcomingBatches from "./UpcomingBatches";
 import HomePopupModal from "../components/HomePopupModal";
 
+import { learnerFit } from "../data/learnerFit";
 import "../styles/CoursePage.css";
 
+// Order matches the lines in src/data/learnerFit.js
+const LEARNERS = [
+  { icon: FaUserGraduate, title: "Students & Fresh Graduates" },
+  { icon: FaBriefcase, title: "Working Professionals" },
+  { icon: FaExchangeAlt, title: "Career Switchers" },
+  { icon: FaUserTie, title: "Non-IT Professionals" },
+  { icon: FaLaptopCode, title: "Tech Enthusiasts" },
+];
+
 export default function CourseTemplate({
+  initialBatches,
+  slug,
   title,
    badge,
     trustImage,
@@ -99,18 +114,11 @@ const [openIndex, setOpenIndex] = useState(null);
     setOpenIndex(openIndex === i ? null : i);
   };
   const [showSyllabusModal, setShowSyllabusModal] = useState(false);
+  const navigate = useNavigate();
   const [activeModule, setActiveModule] = useState(0);
 const ref = useRef(null);
 
-const companyImages = import.meta.glob(
-  "../assets/companies/*.webp",
-  { eager: true }
-);
 
-// Convert to usable array
-const COMPANY_LOGOS = Object.values(companyImages).map(
-  (mod) => mod.default
-);
 
 useEffect(() => {
   const observer = new IntersectionObserver(
@@ -208,7 +216,7 @@ useEffect(() => {
 
         )}
 
-        <button className="btn-outline-lg">
+        <button className="btn-outline-lg" onClick={() => navigate("/contact")}>
           Talk to Advisor <FaArrowRight />
         </button>
       </div>
@@ -292,63 +300,26 @@ useEffect(() => {
 
       {whoCanStudy.length > 0 && (
   <section className="learner-section">
-  <h2 className="section-title">Designed for Every Ambitious Learner</h2>
+  <h2 className="section-title">Who Should Join {title}?</h2>
   <p className="section-sub">
     Whether you're a fresher or a career-switcher, this program is built for you.
   </p>
 
   <div className="learner-grid">
-
-    <div className="learner-card">
-      <div className="learner-icon">
-        <FaUserGraduate />
+    {(learnerFit[slug]
+      ? learnerFit[slug].map((desc, i) => ({ ...LEARNERS[i], desc }))
+      : whoCanStudy.map((item, i) => ({ icon: LEARNERS[i % LEARNERS.length].icon, ...item }))
+    ).map(({ icon: Icon, title: heading, desc }) => (
+      <div className="learner-card" key={heading}>
+        <div className="learner-icon">
+          <Icon />
+        </div>
+        <div>
+          <h3>{heading}</h3>
+          <p>{desc}</p>
+        </div>
       </div>
-      <div>
-        <h3>Students & Fresh Graduates</h3>
-        <p>Build strong foundations and become job-ready.</p>
-      </div>
-    </div>
-
-    <div className="learner-card">
-      <div className="learner-icon">
-        <FaBriefcase />
-      </div>
-      <div>
-        <h3>Working Professionals</h3>
-        <p>Upskill to transition into high-demand data roles.</p>
-      </div>
-    </div>
-
-    <div className="learner-card">
-      <div className="learner-icon">
-        <FaExchangeAlt />
-      </div>
-      <div>
-        <h3>Career Switchers</h3>
-        <p>Move from non-IT backgrounds into data careers.</p>
-      </div>
-    </div>
-
-    <div className="learner-card">
-      <div className="learner-icon">
-        <FaUserTie />
-      </div>
-      <div>
-        <h3>Non-IT Professionals</h3>
-        <p>Beginner-friendly curriculum with mentor guidance.</p>
-      </div>
-    </div>
-
-    <div className="learner-card">
-      <div className="learner-icon">
-        <FaLaptopCode />
-      </div>
-      <div>
-        <h3>Tech Enthusiasts</h3>
-        <p>Learn industry tools used by top companies.</p>
-      </div>
-    </div>
-
+    ))}
   </div>
 </section>
 
@@ -576,60 +547,14 @@ useEffect(() => {
 
        {/* SECTION — Can Place in Multiple Companies */}
 <section className="partners section section--full" aria-label="Hiring Partners">
-  <div className="section-inner">
-   
-    {/* Row 1 — LTR */}
-    <div className="logo-row ltr">
-      <div className="logo-track">
-        {[...COMPANY_LOGOS, ...COMPANY_LOGOS].map((src, i) => (
-          <div className="logo-cell" key={`ltr-${i}`}>
-            <img decoding="async"
-              src={src}
-              alt={`Hiring partner ${i + 1}`}
-              loading="lazy"
-            />
-          </div>
-        ))}
-      </div>
-    </div>
-
-    {/* Row 2 — Right to Left */}
-    <div className="logo-row rtl">
-      <div className="logo-track">
-        {[...COMPANY_LOGOS, ...COMPANY_LOGOS].map((src, i) => (
-          <div className="logo-cell" key={`rtl-${i}`}>
-            <img decoding="async"
-              src={src}
-              alt={`Hiring partner ${i + 1}`}
-              loading="lazy"
-            />
-          </div>
-        ))}
-      </div>
-    </div>
-
-    {/* Row 3 — Left to Right */}
-    <div className="logo-row ltr">
-      <div className="logo-track">
-        {[...COMPANY_LOGOS, ...COMPANY_LOGOS].map((src, i) => (
-          <div className="logo-cell" key={`ltr2-${i}`}>
-            <img decoding="async"
-              src={src}
-              alt={`Hiring partner ${i + 1}`}
-              loading="lazy"
-            />
-          </div>
-        ))}
-      </div>
-    </div>
-  </div>
+  <PartnerLogoRows />
 </section>
 
       </section>
  <div className="oneone">     {/* =================================================
           8. UPCOMING BATCHES
       ================================================= */}
-      <UpcomingBatches />
+      <UpcomingBatches initialBatches={initialBatches} />
 </div>
  
       {/* =================================================

@@ -1,5 +1,7 @@
-import { Link } from "react-router-dom";
+import { CurrentYear } from "./CurrentDate";
+import { Link } from "../lib/router";
 import courses, { getCourseRouteHref, getCourseRouteSlug } from "../data/courses";
+import { BUSINESS } from "../data/seo";
 
 const NAV_COURSE_SLUGS = [
   "AI integrated data-verse-pro",
@@ -49,6 +51,15 @@ export default function Footer() {
             <a className="f-social-btn" href="#" aria-label="Facebook"><Facebook/></a>
             <a className="f-social-btn" href="https://www.instagram.com/vinsupskillacademy/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><Instagram/></a>
           </div>
+
+          <div className="f-subtitle f-blogs-title">Read Our Blogs</div>
+          <ul className="f-blogs">
+            {BUSINESS.blogs.map((b) => (
+              <li key={b.name}>
+                <a href={b.url} target="_blank" rel="me noopener noreferrer" aria-label={`Vinsup Skill Academy on ${b.name}`}>{b.name}</a>
+              </li>
+            ))}
+          </ul>
         </div>
 
         {/* Column 2: Courses (from data) */}
@@ -68,8 +79,10 @@ export default function Footer() {
           <ul className="f-list">
             <li><Link to="/about">About Us</Link></li>
             <li><Link to="/about">Our Mission</Link></li>
+            <li><Link to="/admissions">Admissions</Link></li>
             <li><Link to="/careers">Careers</Link></li>
             <li><Link to="/training-institute-in-coimbatore">Training Institute in Coimbatore</Link></li>
+            <li><Link to="/guides">Career Guides</Link></li>
             <li><Link to="/blog">Events &amp; News</Link></li>
           </ul>
         </div>
@@ -128,7 +141,7 @@ export default function Footer() {
        {/* Column 6: Location */}
 
       <div className="copyright">
-        © {new Date().getFullYear()} <a href="https://vinsupinfotech.com/">Vinsup Infotech PVT LTD</a>. All rights reserved.
+        © <CurrentYear /> <a href="https://vinsupinfotech.com/">Vinsup Infotech PVT LTD</a>. All rights reserved.
       </div>
 
       {/* Floating action buttons (optional; looks like your reference) */}

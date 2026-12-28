@@ -1,3 +1,4 @@
+"use client";
 // src/pages/Modules.jsx
 import React, { useState } from "react";
 import "../styles/CoursePage.css";

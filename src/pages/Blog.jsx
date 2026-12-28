@@ -1,6 +1,7 @@
+"use client";
 // src/pages/Blog.jsx — "Events & News" listing (URL stays /blog)
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "../lib/router";
 import { loadEvents, isUpcoming } from "../lib/eventsFeed";
 import "../styles/Events.css";
 
@@ -33,8 +34,11 @@ function EventCard({ e, big = false }) {
   );
 }
 
-export default function Blog() {
-  const [events, setEvents] = useState(null);
+// initialEvents/initialNow come from the server so the events are in the page HTML;
+// the browser then refreshes them from the sheet.
+export default function Blog({ initialEvents = null, initialNow }) {
+  const [events, setEvents] = useState(initialEvents);
+  const [now, setNow] = useState(initialNow);
   const [failed, setFailed] = useState(false);
   const [tag, setTag] = useState("");
   const [q, setQ] = useState("");
@@ -42,9 +46,10 @@ export default function Blog() {
 
   useEffect(() => {
     let alive = true;
+    setNow(Date.now());
     loadEvents()
       .then((list) => alive && setEvents(list))
-      .catch(() => alive && (setFailed(true), setEvents([])));
+      .catch(() => alive && (setFailed(true), setEvents((shown) => shown || [])));
     return () => {
       alive = false;
     };
@@ -65,8 +70,8 @@ export default function Blog() {
     });
   }, [events, tag, q]);
 
-  const upcoming = filtered.filter(isUpcoming).sort((a, b) => a.date - b.date);
-  const past = filtered.filter((e) => !isUpcoming(e));
+  const upcoming = filtered.filter((e) => isUpcoming(e, now)).sort((a, b) => a.date - b.date);
+  const past = filtered.filter((e) => !isUpcoming(e, now));
   const [latest, ...rest] = past;
   const pages = Math.max(1, Math.ceil(rest.length / PER_PAGE));
   const shown = rest.slice((page - 1) * PER_PAGE, page * PER_PAGE);

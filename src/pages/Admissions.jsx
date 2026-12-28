@@ -1,4 +1,14 @@
+"use client";
+import { useState } from "react";
+import { jrpSteps as allSteps } from "../data/jrpSteps";
+
+// The list repeats some steps at the end; the program itself has 7.
+const jrpSteps = allSteps.slice(0, 7);
+
 export default function Admissions() {
+  const [activeStep, setActiveStep] = useState(jrpSteps[0].key);
+  const activeItem = jrpSteps.find((s) => s.key === activeStep) ?? jrpSteps[0];
+
   return (
     <section className="page">
       <h1>Admissions</h1>

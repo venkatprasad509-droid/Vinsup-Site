@@ -1,3 +1,4 @@
+"use client";
 // src/components/ToolsMarquee.jsx
 import React from "react";
 import "../styles/ToolsMarquee.css";

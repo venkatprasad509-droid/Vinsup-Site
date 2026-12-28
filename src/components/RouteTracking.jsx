@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation } from "../lib/router";
 import courses from "../data/courses";
 import { track, getPageInfo, EVENTS } from "../lib/analytics";
 

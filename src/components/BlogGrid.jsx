@@ -1,6 +1,6 @@
 // src/components/BlogGrid.jsx
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link } from "../lib/router";
 import "../styles/Blog.css";
 
 export default function BlogGrid({ posts = [] }) {

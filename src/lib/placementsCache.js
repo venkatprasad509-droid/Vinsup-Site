@@ -1,5 +1,5 @@
 import { whenIdle } from "./whenIdle";
-const CACHE_KEY = "vinsup_placements_cache";
+const CACHE_KEY = "vinsup_placements_cache_v2";
 export const PLACEMENTS_API_URL =
   "https://script.google.com/macros/s/AKfycbwYgJrzucfmhP2hM0sy_xIZtizsXTW7CHlzqvpLsOQxuG3uXd73cWUWf9QSAD7Hf3o0/exec";
 export const PLACEMENTS_PAGE_SIZE = 48;
@@ -12,7 +12,7 @@ const convertDriveUrl = (url) => {
   if (!url) return url;
   const match = url.match(/[-\w]{25,}/);
   if (match) {
-    return `https://drive.google.com/thumbnail?id=${match[0]}&sz=w1000`;
+    return `https://lh3.googleusercontent.com/d/${match[0]}=w1000-rj-l85`;
   }
   return url;
 };
@@ -20,10 +20,18 @@ const convertDriveUrl = (url) => {
 const mapItems = (data, startIndex = 0) =>
   (data || []).map((item, i) => ({
     id: item.Id || `${startIndex + i}`,
-    name: item.Name,
+    name: String(item.Name || "").trim(),
+    company: String(item.Company || "").trim(),
+    role: String(item.Role || "").trim(),
     src: convertDriveUrl(item.Image),
     index: startIndex + i,
   }));
+
+export const firstPlacementsPage = (data) => ({
+  photos: mapItems(data),
+  hasMore: data.length >= PLACEMENTS_PAGE_SIZE,
+  loadedPages: [1],
+});
 
 function readStorage() {
   try {
@@ -39,6 +47,11 @@ export function getPlacementsCache() {
   if (memory) return memory;
   memory = readStorage();
   return memory;
+}
+
+// Start from the list the server already put in the page, unless we have our own copy.
+export function seedPlacements(data) {
+  if (data && !getPlacementsCache()) memory = data;
 }
 
 export function subscribePlacements(cb) {

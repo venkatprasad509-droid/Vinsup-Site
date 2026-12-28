@@ -1,6 +1,6 @@
 // src/components/FeaturedBlog.jsx
 import React, { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "../lib/router";
 import "../styles/Blog.css";
 
 export default function FeaturedBlog({ post }) {

@@ -1,4 +1,5 @@
-import React, { useEffect, useRef, useState, useCallback } from "react";
+"use client";
+import React, { useEffect, useLayoutEffect, useRef, useState, useCallback } from "react";
 import "./Testimonials.css";
 import QuickEnquiry from "../components/QuickEnquiry";
 import Loader from "../components/Loader";
@@ -53,7 +54,7 @@ const Section = ({ tag, title, desc, dark, children, className = "" }) => (
   </section>
 );
 
-/* ── Instagram embed card — native iframe so posts start loading immediately ── */
+/* ── Instagram embed card — the first few load at once, the rest as you scroll near them ── */
 const InstaCard = ({ url, index, isVisible = true }) => (
   <div
     className="insta-card reveal"
@@ -66,7 +67,7 @@ const InstaCard = ({ url, index, isVisible = true }) => (
       <iframe
         src={instagramEmbedSrc(url)}
         title="Instagram post"
-        loading="eager"
+        loading={index < 4 ? "eager" : "lazy"}
         allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
         allowFullScreen
       />
@@ -77,21 +78,15 @@ const InstaCard = ({ url, index, isVisible = true }) => (
 
 export default function Testimonials() {
   const [youtubeVideos, setYoutubeVideos] = useState(
-    () => getTestimonialsCache()?.youtube || []
+    []
   );
-  const [instagram, setInstagram] = useState(() => {
-    const d = getTestimonialsCache()?.instagram;
-    return d && Object.keys(d).length > 0 ? d : {};
-  });
-  const [placed, setPlaced] = useState(() => {
-    const d = getTestimonialsCache()?.placed;
-    return d && Object.keys(d).length > 0 ? d : {};
-  });
+  const [instagram, setInstagram] = useState({});
+  const [placed, setPlaced] = useState({});
   const [internship, setInternship] = useState(
-    () => getTestimonialsCache()?.internship || {}
+    {}
   );
   const [textTestimonials, setTextTestimonials] = useState(
-    () => getTestimonialsCache()?.text || []
+    []
   );
   const [activeVideo, setActiveVideo] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -104,7 +99,7 @@ export default function Testimonials() {
 
   /* Shared cache-first fetch (started at app boot). Cards stay mounted
      under the loader so Instagram iframes begin loading immediately. */
-  useEffect(() => {
+  useLayoutEffect(() => {
     const applyData = (d) => {
       if (!d) return;
       setYoutubeVideos(d.youtube || []);
@@ -263,16 +258,12 @@ export default function Testimonials() {
       {loading && <Loader onComplete={() => setLoading(false)} />}
       <main
         className="t-page"
-        aria-hidden={loading}
         style={
           loading
             ? {
+                // hidden under the loader but kept in place, so the footer does not jump when it lifts
                 opacity: 0,
-                position: "fixed",
-                inset: 0,
                 pointerEvents: "none",
-                overflow: "auto",
-                zIndex: 0,
               }
             : undefined
         }

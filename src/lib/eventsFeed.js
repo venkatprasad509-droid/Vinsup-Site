@@ -9,6 +9,10 @@
 const FEED_URL =
   "https://script.google.com/macros/s/AKfycbzVwzboGQdxKjR6V_My4deJNzHjCo5V4sJWvpJK36qxtowqHyOmUPW4Y5CekNPKTMVb/exec?sheet=Blogs";
 
+// Dates are Indian calendar days, whatever timezone the server or visitor is in.
+const IST_OFFSET = 5.5 * 60 * 60 * 1000;
+const DAY = 24 * 60 * 60 * 1000;
+
 let cache = null;
 
 // Case-insensitive column lookup: pick(row, "heroImages", "images")
@@ -38,7 +42,7 @@ export function toImageUrl(raw) {
   const m =
     u.match(/drive\.google\.com\/file\/d\/([\w-]{10,})/) ||
     u.match(/drive\.google\.com\/(?:open|uc|thumbnail)\?(?:.*&)?id=([\w-]{10,})/);
-  if (m) return `https://drive.google.com/thumbnail?id=${m[1]}&sz=w1600`;
+  if (m) return `https://lh3.googleusercontent.com/d/${m[1]}=w1600-rj-l85`;
   return u;
 }
 
@@ -49,7 +53,7 @@ function parseDate(raw) {
   // dd/mm/yyyy or dd-mm-yyyy (how most people type dates in India)
   const dmy = s.match(/^(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})/);
   if (dmy) {
-    const d = new Date(+dmy[3], +dmy[2] - 1, +dmy[1]);
+    const d = new Date(Date.UTC(+dmy[3], +dmy[2] - 1, +dmy[1]) - IST_OFFSET);
     return isNaN(d) ? null : d;
   }
   const d = new Date(s);
@@ -58,7 +62,7 @@ function parseDate(raw) {
 
 export function formatDate(d) {
   if (!d) return "";
-  return d.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+  return d.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
 }
 
 function splitList(v) {
@@ -108,9 +112,8 @@ function normalize(r, idx) {
   };
 }
 
-export function loadEvents() {
-  if (cache) return cache;
-  cache = fetch(FEED_URL)
+export function fetchEvents(options) {
+  return fetch(FEED_URL, options)
     .then((r) => r.json())
     .then((data) => {
       const rows = Array.isArray(data) ? data : Array.isArray(data?.data) ? data.data : [];
@@ -118,7 +121,12 @@ export function loadEvents() {
         .map(normalize)
         .filter((e) => e.published && e.title)
         .sort((a, b) => (b.date?.getTime() || 0) - (a.date?.getTime() || 0));
-    })
+    });
+}
+
+export function loadEvents() {
+  if (cache) return cache;
+  cache = fetchEvents()
     .catch((err) => {
       cache = null; // allow retry on next visit
       console.error("Events feed failed:", err);
@@ -127,11 +135,10 @@ export function loadEvents() {
   return cache;
 }
 
-export function isUpcoming(e) {
+export function isUpcoming(e, now = Date.now()) {
   if (!e.date) return false;
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  return e.date >= today;
+  const today = Math.floor((now + IST_OFFSET) / DAY) * DAY - IST_OFFSET;
+  return e.date.getTime() >= today;
 }
 
 // Split text from the sheet into paragraphs. Supports simple HTML too.

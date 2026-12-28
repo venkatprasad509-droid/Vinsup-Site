@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation } from "../lib/router";
 import courses from "../data/courses";
 import { getSeoForPath, SITE_NAME } from "../data/seo";
 
@@ -18,6 +18,9 @@ function setMeta(attr, key, content) {
 
 function setCanonical(href) {
   let el = document.head.querySelector('link[rel="canonical"]');
+  // Same address apart from a trailing slash: leave the server's tag alone, or Next.js loses
+  // track of it and leaves it behind on the next page.
+  if (el && el.href.replace(/\/+$/, "") === href.replace(/\/+$/, "")) return;
   if (!el) {
     el = document.createElement("link");
     el.setAttribute("rel", "canonical");
@@ -45,6 +48,11 @@ export default function RouteSeo() {
   const { pathname } = useLocation();
 
   useEffect(() => {
+    // Article, job, event and guide pages get their own title and description from the server.
+    if (/^\/(playbook|jobs|blog|guides)\/./.test(pathname)) {
+      document.head.querySelector("#page-jsonld")?.remove();
+      return;
+    }
     // Course pages with legacy URLs redirect first; skip until we land on the clean URL.
     const seo = getSeoForPath(pathname, courses);
     document.title = seo.title;

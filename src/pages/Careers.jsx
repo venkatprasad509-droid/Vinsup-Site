@@ -1,15 +1,14 @@
+"use client";
 import React, { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "../lib/router";
+import { JOBS_API_URL } from "../lib/jobsFeed";
 import "./Contact.css";
 
-export default function Contact() {
-  const [jobs, setJobs] = useState([]);
-
-  const API =
-    "https://script.google.com/macros/s/AKfycbyCf0PeSO60XHV2K0t6O6V_IZDgdjCqtovs4uqoJfLWpSizQwmRWOoaHjF8r75m8XbR/exec?action=getJobs";
+export default function Careers({ initialJobs = [] }) {
+  const [jobs, setJobs] = useState(initialJobs);
 
   useEffect(() => {
-    fetch(API)
+    fetch(`${JOBS_API_URL}?action=getJobs`)
       .then((res) => res.json())
       .then((data) => setJobs(Array.isArray(data) ? data : []))
       .catch((err) => console.error("Job load error:", err));
@@ -22,7 +21,7 @@ export default function Contact() {
       ============================ */}
       <section className="section job-listings">
         <div className="section-inner">
-          <h2 className="section-title">Current Job Openings</h2>
+          <h1 className="section-title">Current Job Openings</h1>
 
           {jobs.length === 0 ? (
             <p className="no-jobs">No openings available now.</p>

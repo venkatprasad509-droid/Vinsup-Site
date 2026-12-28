@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import { useLocation } from "react-router-dom";
-import "./QuickEnquiry.css";
+import { useLocation } from "../lib/router";
 import { track, getPageInfo, EVENTS } from "../lib/analytics";
 import allCourses from "../data/courses";
 

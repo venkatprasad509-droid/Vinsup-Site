@@ -1,0 +1,103 @@
+// "Who should join" text on each course page, in this order:
+// students & graduates, working professionals, career switchers, non-IT professionals, tech enthusiasts.
+// Keep each line true to the course's own syllabus in courses.js / syllabus2026.js.
+export const learnerFit = {
+  "data-verse-pro": [
+    "Start with Excel, SQL and Python, then move step by step into machine learning and Generative AI.",
+    "Move up from reports and dashboards to machine learning models, RAG and AI agents.",
+    "Build a deployed end-to-end capstone that shows recruiters your data science skills.",
+    "Begin with spreadsheets and statistics basics before any machine learning.",
+    "Work with LLMs, deep learning and tools like FastAPI, Streamlit and Docker.",
+  ],
+  "data-analytics": [
+    "Learn Excel, SQL, Power BI and Python, the core tools for a first data analyst job.",
+    "Replace manual reports with Power BI dashboards, SQL queries and Python automation.",
+    "Show your new analyst skills with 8 mini projects and an industry capstone.",
+    "Start from Excel fundamentals and use your own business knowledge to read data.",
+    "Try AI tools for SQL and build interactive dashboards in Looker Studio.",
+  ],
+  "devstack-fullstack-devops": [
+    "Go from HTML and CSS to complete web applications, then learn how to deploy them.",
+    "Add CI/CD with Jenkins and containers with Docker to your development work.",
+    "Move into full-stack or DevOps roles with 15 projects to show employers.",
+    "Start with HTML and CSS basics, then add JavaScript, React and Node.js one step at a time.",
+    "Take an app from your own code to GitHub Actions, Jenkins and Docker.",
+  ],
+  "mern-stack": [
+    "Learn HTML, CSS and JavaScript first, then build full applications with React, Node.js and MongoDB.",
+    "Cover both front end and back end, and work faster with AI coding tools like Cursor.",
+    "Build 10 mini projects and a capstone MERN app for your developer portfolio.",
+    "Begin with the developer setup and HTML basics, then grow into full-stack JavaScript.",
+    "Design REST APIs, add secure logins and deploy your own app with CI/CD.",
+  ],
+  "ui-ux-design": [
+    "Learn design thinking, wireframing and Figma, and finish with case studies for Behance.",
+    "Add UX research, prototyping and AI design tools to your current role.",
+    "Enter UI/UX or graphic design with 12 mini projects and a capstone in your portfolio.",
+    "Start from design principles, colour and typography, and bring your own eye for users.",
+    "Explore Google Stitch, Uizard and Framer AI alongside Photoshop and Illustrator.",
+  ],
+  "digital-marketing": [
+    "Learn SEO, Google Ads, Meta Ads and content creation, and practise on real websites.",
+    "Run and measure campaigns yourself with Google Ads, Meta Ads Manager and GA4.",
+    "Move into agency, brand or freelance work with live capstone projects to show.",
+    "Start from the basics of marketing channels; useful for business owners promoting their own work.",
+    "Use AI for content, ads and reporting, and learn how brands appear in AI answers.",
+  ],
+  "devops-engineering": [
+    "Build a base in Linux, shell scripting and Git, then learn Docker and Kubernetes.",
+    "Developers and system administrators can automate releases with Jenkins, Terraform and Ansible.",
+    "Move into DevOps or cloud roles with 4 CI/CD pipeline projects to show.",
+    "Start with Linux commands and version control before moving on to cloud tools.",
+    "Run containers on Kubernetes and monitor them with Prometheus and Grafana.",
+  ],
+  "cyber-security": [
+    "Learn how networks, Linux and web applications are attacked and defended.",
+    "Network engineers and system administrators can add firewalls, log analysis and incident response.",
+    "Prepare for security analyst and SOC roles with lab sessions and 3 projects.",
+    "Start with security fundamentals and policies, then move into hands-on labs.",
+    "Analyse real traffic in Wireshark and try penetration testing basics.",
+  ],
+  "mobile-app-development": [
+    "Learn JavaScript and React, then build Android and iOS apps with React Native.",
+    "Web developers can use their JavaScript skills to build mobile apps.",
+    "Finish 4 app projects to show employers when you move into app development.",
+    "Start with JavaScript basics and learn to turn your own app idea into a product.",
+    "Connect apps to Firebase and learn how to publish on Google Play and the App Store.",
+  ],
+  "software-testing": [
+    "Start a QA career with manual testing, bug reporting and test automation.",
+    "Manual testers can move up to automation with Selenium, Python and Postman.",
+    "Enter the software industry through QA, with 3 live testing projects.",
+    "Begin with test cases and bug reports, then learn Python from the basics.",
+    "Automate browsers with Selenium and connect your tests to Jenkins.",
+  ],
+  "ai-automation-engineering": [
+    "Learn Python for AI and prompt engineering, then build your own chatbots and AI agents.",
+    "Automate repeated work such as emails, documents and reports with n8n and AI.",
+    "Move into AI automation roles with 5 AI projects in your portfolio.",
+    "Use visual n8n workflows to automate tasks from your own field, and learn Python along the way.",
+    "Build RAG systems with LangChain, vector databases and the OpenAI and Gemini APIs.",
+  ],
+  "python-fullstack": [
+    "Learn Python, HTML, CSS and JavaScript, then build web applications with Django and React.",
+    "Add web development, REST APIs and PostgreSQL to the Python you already use.",
+    "Move into back-end or full-stack Python roles with 4 complete projects.",
+    "Start with Python fundamentals and build up to a working website.",
+    "Create APIs with Django and Flask, then deploy them with Docker and AWS.",
+  ],
+  "python-with-database": [
+    "Learn Python and SQL together and build database applications from the basics.",
+    "Analysts and database administrators can automate queries and reports with Python.",
+    "Move into database or junior data engineering roles with 3 real database projects.",
+    "Start with Python essentials, then learn how applications store and use data.",
+    "Compare MySQL, PostgreSQL and MongoDB, and build simple ETL jobs with Pandas.",
+  ],
+  "ethical-hacking": [
+    "Learn the phases of hacking, the legal rules and hands-on testing in 4 CTF labs.",
+    "Network and IT engineers can learn to test and harden the systems they manage.",
+    "Prepare for penetration testing and security consulting roles with practice reports.",
+    "Start with the fundamentals and legal framework before using any tools.",
+    "Practise with Kali Linux, Nmap, Burp Suite and Metasploit in a legal lab setting.",
+  ],
+};

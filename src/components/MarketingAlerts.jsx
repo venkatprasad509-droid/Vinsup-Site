@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-import "./MarketingAlerts.css";
 
 export default function MarketingAlerts() {
   const [alerts, setAlerts] = useState([]);

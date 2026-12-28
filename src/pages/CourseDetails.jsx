@@ -1,8 +1,9 @@
-import { useParams, Navigate } from "react-router-dom";
+"use client";
+import { useParams, Navigate } from "../lib/router";
 import courses, { normalizeCourseSlug, getCourseRouteHref } from "../data/courses";
 import CourseTemplate from "./CourseTemplate";
 
-export default function CourseDetails() {
+export default function CourseDetails({ initialBatches }) {
   const { slug } = useParams();
   const requested = normalizeCourseSlug(slug);
 
@@ -21,5 +22,5 @@ export default function CourseDetails() {
     return <Navigate to={getCourseRouteHref(course)} replace />;
   }
 
-  return <CourseTemplate key={course.slug} {...course} />;
+  return <CourseTemplate key={course.slug} {...course} initialBatches={initialBatches} />;
 }

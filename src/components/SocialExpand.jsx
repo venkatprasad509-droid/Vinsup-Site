@@ -1,4 +1,3 @@
-import "./SocialExpand.css";
 
 export default function SocialExpand() {
   return (

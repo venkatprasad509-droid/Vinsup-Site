@@ -1,43 +1,39 @@
+"use client";
 import React, { useEffect, useState } from "react";
+import { BATCHES_API_URL } from "../lib/batchesFeed";
 import "./UpcomingBatches.css";
 
-export default function UpcomingBatches() {
-  const [batches, setBatches] = useState([]);
+const QUOTES = [
+  "Learn today, lead tomorrow.",
+  "Skill up. Rise up.",
+  "Small steps create big futures.",
+  "Your future starts now.",
+  "Every expert was once a beginner.",
+  "Greatness begins with learning.",
+  "You're closer than you think.",
+  "Success begins with one decision.",
+  "Grow your skills, grow your life."
+];
 
-  const quotes = [
-    "Learn today, lead tomorrow.",
-    "Skill up. Rise up.",
-    "Small steps create big futures.",
-    "Your future starts now.",
-    "Every expert was once a beginner.",
-    "Greatness begins with learning.",
-    "You're closer than you think.",
-    "Success begins with one decision.",
-    "Grow your skills, grow your life."
-  ];
+// initialBatches come from the server so the dates are in the page HTML (each batch once);
+// the browser then repeats them for the endless scroll and refreshes them from the sheet.
+export default function UpcomingBatches({ initialBatches }) {
+  const [batches, setBatches] = useState(initialBatches || []);
 
   useEffect(() => {
-    async function load() {
-      const api =
-        "https://script.google.com/macros/s/AKfycbwwYgbBP8jN6F30-F9hF5zyfjT_9L4omuGczYYU59ycPDqtWOXDNra4Slrf2fVyhaTV/exec";
-
-      const resp = await fetch(api);
-      const data = await resp.json();
-
-      // Add quotes
-      const withQuotes = data.map((item) => ({
-        ...item,
-        quote: quotes[Math.floor(Math.random() * quotes.length)],
-      }));
-
+    const start = Math.floor(Math.random() * QUOTES.length);
+    const show = (data) => {
+      const withQuotes = data.map((item, i) => ({ ...item, quote: QUOTES[(start + i) % QUOTES.length] }));
       // Duplicate ENOUGH items to avoid break
-      const repeated = [...withQuotes, ...withQuotes, ...withQuotes, ...withQuotes];
+      setBatches([...withQuotes, ...withQuotes, ...withQuotes, ...withQuotes]);
+    };
 
-      setBatches(repeated);
-    }
-
-    load();
-  }, []);
+    if (initialBatches) show(initialBatches);
+    fetch(BATCHES_API_URL)
+      .then((resp) => resp.json())
+      .then(show)
+      .catch((err) => console.error("Batches load error:", err));
+  }, [initialBatches]);
 
   return (
     <section className="upcoming-wrapper">
@@ -64,7 +60,7 @@ export default function UpcomingBatches() {
                 <b>{b.timing}</b>
               </div>
 
-              <div className="bc-quote">"{b.quote}"</div>
+              <div className="bc-quote">"{b.quote || QUOTES[i % QUOTES.length]}"</div>
             </div>
           ))}
         </div>

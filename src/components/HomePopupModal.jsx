@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import { useLocation } from "react-router-dom";
-import "./HomePopupModal.css";
+import { useLocation } from "../lib/router";
 import { track, getPageInfo, EVENTS } from "../lib/analytics";
 import allCourses from "../data/courses";
 
@@ -100,6 +99,9 @@ export default function HomePopupModal({ onSuccess, onClose }) {
   return (
     <div className="hpm-overlay">
       <div className="hpm-box">
+        <button type="button" className="hpm-close" onClick={handleClose} aria-label="Close">
+          ✕
+        </button>
         <div className="hpm-header">
           <span className="hpm-brand">Vinsup Skill Academy</span>
           <h2 className="hpm-title">Get Free Career Guidance</h2>

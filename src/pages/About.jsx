@@ -1,3 +1,4 @@
+"use client";
 import React ,{useEffect} from "react";
 import Counter from "../components/Counter";
 import QuickEnquiry from "../components/QuickEnquiry";
@@ -67,7 +68,7 @@ export default function About() {
 
           {/* Left - Text */}
           <div className="about-hero-content">
-            <h2>The Pre-eminent Institute for IT Training in Coimbatore </h2>
+            <h1>The Pre-eminent Institute for IT Training in Coimbatore </h1>
             <p className="hero-lead">
              The Vinsup Skill Academy in Ganapathy Coimbatore offers more than simply a means of achieving certification; it provides an entire ecosystem for professional skill development. Whilst many institutions will only teach you content applicable to your specific subject area, here we prepare learners to be successful by providing them with industry-specific training that prepares them for the real world. Our model of education focuses heavily on outcomes; however, we believe that there should be an underlying philosophy behind our approach. Therefore when we deliver practical training it is always delivered by experienced mentors who understand and have experienced their own successes within these industries.
             </p>

@@ -1,8 +1,9 @@
+"use client";
 // src/pages/BlogDetails.jsx — single event page (URL /blog/:slug)
 import { useEffect, useMemo, useState } from "react";
-import { useParams, Link, useNavigate } from "react-router-dom";
+import { useParams, Link, useNavigate } from "../lib/router";
 import { loadEvents, contentBlocks } from "../lib/eventsFeed";
-import { SITE_URL, BUSINESS } from "../data/seo";
+import { SITE_URL, eventJsonLd } from "../data/seo";
 import "../styles/Events.css";
 
 // Content comes from our own sheet, but strip anything executable anyway.
@@ -24,7 +25,7 @@ function setMeta(attr, key, content) {
   el.setAttribute("content", content);
 }
 
-export default function BlogDetails() {
+export default function BlogDetails({ initialEvents = null }) {
   const { slug } = useParams();
   const navigate = useNavigate();
   // Go back to wherever they came from on our site (keeps their filter/scroll);
@@ -33,7 +34,7 @@ export default function BlogDetails() {
     if (window.history.state && window.history.state.idx > 0) navigate(-1);
     else navigate("/blog");
   };
-  const [all, setAll] = useState(null);
+  const [all, setAll] = useState(initialEvents);
   const [idx, setIdx] = useState(0);
   const [zoom, setZoom] = useState(false);
 
@@ -41,7 +42,7 @@ export default function BlogDetails() {
     let alive = true;
     loadEvents()
       .then((l) => alive && setAll(l))
-      .catch(() => alive && setAll([]));
+      .catch(() => alive && setAll((shown) => shown || []));
     return () => {
       alive = false;
     };
@@ -71,17 +72,6 @@ export default function BlogDetails() {
     const canon = document.head.querySelector('link[rel="canonical"]');
     if (canon) canon.setAttribute("href", url);
 
-    const ld = {
-      "@context": "https://schema.org",
-      "@type": "NewsArticle",
-      headline: ev.title,
-      description: ev.excerpt,
-      datePublished: ev.date ? ev.date.toISOString() : undefined,
-      image: ev.images.slice(0, 3),
-      author: { "@type": "Organization", name: BUSINESS.name },
-      publisher: { "@type": "Organization", name: BUSINESS.name, url: SITE_URL },
-      mainEntityOfPage: url,
-    };
     let el = document.getElementById("page-jsonld");
     if (!el) {
       el = document.createElement("script");
@@ -89,7 +79,7 @@ export default function BlogDetails() {
       el.id = "page-jsonld";
       document.head.appendChild(el);
     }
-    el.textContent = JSON.stringify(ld);
+    el.textContent = JSON.stringify(eventJsonLd(ev));
   }, [ev]);
 
   // Gallery keyboard controls

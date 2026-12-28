@@ -1,37 +1,43 @@
+"use client";
 import { useEffect, useState, useMemo, useRef } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "../lib/router";
 import Loader from "../components/Loader";
+import { PLAYBOOK_API_URL, PLAYBOOK_PAGE_SIZE, articleSlug, sortByDate } from "../lib/playbookFeed";
 
-export default function PlayBook() {
+// `initial` is the first page of cards from the server (titles only), so they are in
+// the page HTML. The browser then refreshes them from the sheet.
+export default function PlayBook({ initial = null }) {
   const navigate = useNavigate();
-  const [data, setData] = useState([]);
+  const [data, setData] = useState(initial ? initial.data : []);
   const [selectedCategory, setSelectedCategory] = useState("All Categories");
   const [showFilterDropdown, setShowFilterDropdown] = useState(false);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(!initial);
   const containerRef = useRef(null);
-  const [categories, setCategories] = useState(["All Categories"]);
+  const firstLoad = useRef(Boolean(initial));
+  const [categories, setCategories] = useState(["All Categories", ...(initial ? initial.categories : [])]);
 
   // Backend pagination
   const [page, setPage] = useState(1);
-  const [total, setTotal] = useState(0);
-  const limit = 8;
+  const [total, setTotal] = useState(initial ? initial.total : 0);
+  const limit = PLAYBOOK_PAGE_SIZE;
 
   // ✅ Fetch data (IMPORTANT: googleusercontent.com)
   useEffect(() => {
-    setLoading(true);
+    let current = true; // ignore an older, slower response after the page or filter changes
+    if (firstLoad.current) firstLoad.current = false; // cards are already on screen
+    else setLoading(true);
 
     const categoryParam =
         selectedCategory !== "All Categories"
         ? `&category=${encodeURIComponent(selectedCategory)}`
         : "";
     fetch(
-      `https://script.google.com/macros/s/AKfycbxAOltiOUVgZcoYxM8TyWhDRo-IVOb5isfpXdKqNoyiNn-4zK1h7NoRJ18XpA7PNWUt/exec?page=${page}&limit=${limit}${categoryParam}`
+      `${PLAYBOOK_API_URL}?page=${page}&limit=${limit}${categoryParam}`
     )
       .then((res) => res.json())
       .then((res) => {
-        const sortedData = [...res.data].sort(
-          (a, b) => new Date(b.Date) - new Date(a.Date)
-        );
+        if (!current) return;
+        const sortedData = sortByDate(res.data);
         setData(sortedData);
         setTotal(res.total);
     //     if (res.categories && res.categories.length > 0) {
@@ -56,7 +62,10 @@ export default function PlayBook() {
         });
       })
       .catch((err) => console.error(err))
-      .finally(() => setLoading(false));
+      .finally(() => current && setLoading(false));
+    return () => {
+      current = false;
+    };
   }, [page, selectedCategory]);
 
   // Scroll to top after data loads
@@ -97,7 +106,7 @@ export default function PlayBook() {
     const match = url.match(/[-\w]{25,}/);
     if (match) {
       const fileId = match[0];
-      return `https://drive.google.com/thumbnail?id=${fileId}&sz=w1000`;
+      return `https://lh3.googleusercontent.com/d/${fileId}=w700-rj-l80`;
     }
     return url;
   };
@@ -192,7 +201,7 @@ export default function PlayBook() {
         {filteredData.map((item, index) => (
           <div
             key={index}
-            onClick={() => navigate(`/playbook/${index}`, { state: { card: item } })}
+            onClick={() => navigate(`/playbook/${articleSlug(item)}`)}
             style={{
               background: "#fff",
               borderRadius: "12px",
@@ -210,7 +219,7 @@ export default function PlayBook() {
               e.target.style.boxShadow = "0 4px 12px rgba(0,0,0,0.08)";
             }}
           >
-            <img loading="lazy" decoding="async"
+            <img loading="lazy" decoding="async" referrerPolicy="no-referrer"
               src={getImageUrl(item) || ""}
               alt=""
               style={{ width: "100%", height: "220px", objectFit: "cover" }}
@@ -232,7 +241,15 @@ export default function PlayBook() {
                 {item.Category}
               </span>
 
-              <h3 style={{ marginTop: "10px" }}>{item.Title}</h3>
+              <h3 style={{ marginTop: "10px" }}>
+                <Link
+                  to={`/playbook/${articleSlug(item)}`}
+                  onClick={(e) => e.stopPropagation()}
+                  style={{ color: "inherit", textDecoration: "none" }}
+                >
+                  {item.Title}
+                </Link>
+              </h3>
 {/* 
               <p style={{ fontSize: "14px", color: "#666" }}>
                 {item.Description}

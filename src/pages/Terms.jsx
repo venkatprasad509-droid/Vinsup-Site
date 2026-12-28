@@ -1,3 +1,5 @@
+"use client";
+import { CurrentYear } from "../components/CurrentDate";
 // Terms.jsx
 import "./Terms.css";
 
@@ -27,7 +29,7 @@ export default function Terms() {
         </div>
 
         <div className="terms-footer">
-          <p>Last Updated: {new Date().getFullYear()}</p>
+          <p>Last Updated: <CurrentYear /></p>
         </div>
       </div>
     </section>

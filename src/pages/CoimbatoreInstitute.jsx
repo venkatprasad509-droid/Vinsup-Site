@@ -1,4 +1,5 @@
-import { Link } from "react-router-dom";
+"use client";
+import { Link } from "../lib/router";
 import courses, { getCourseRouteHref } from "../data/courses";
 import { BUSINESS, COIMBATORE_AREAS } from "../data/seo";
 import QuickEnquiry from "../components/QuickEnquiry";

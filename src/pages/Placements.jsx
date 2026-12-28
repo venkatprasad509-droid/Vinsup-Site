@@ -1,3 +1,4 @@
+"use client";
 // import { useEffect, useRef, useState, useCallback } from "react";
 // import "./Placements.css";
 
@@ -253,13 +254,14 @@
 // }
 
 
-import { useEffect, useRef, useState, useCallback } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useCallback } from "react";
 import "./Placements.css";
 import HomePopupModal from "../components/HomePopupModal";
 import {
   getPlacementsCache,
   loadPlacementsPage,
   prefetchPlacements,
+  seedPlacements,
   subscribePlacements,
 } from "../lib/placementsCache";
 
@@ -343,7 +345,7 @@ function Modal({ photo, photos, onClose }) {
         <div className="modal-counter">{current + 1} / {photos.length}</div>
 
         <div className={`modal-img-wrap${animDir ? ` slide-${animDir}` : ""}`}>
-          <img loading="lazy" decoding="async" src={currentPhoto.src} alt="" />
+          <img loading="lazy" decoding="async" referrerPolicy="no-referrer" src={currentPhoto.src} alt={placementText(currentPhoto)} />
         </div>
 
         <button className="modal-nav modal-prev" onClick={prev}><IconChevronLeft /></button>
@@ -352,6 +354,9 @@ function Modal({ photo, photos, onClose }) {
     </div>
   );
 }
+
+const placementText = ({ name, company, role }) =>
+  [company ? `${name}, placed at ${company}` : name, role].filter(Boolean).join(", ");
 
 // ─── Photo Card ────────────────────────────────────────────────────────────────
 function PhotoCard({ photo, index, onOpen }) {
@@ -381,9 +386,16 @@ function PhotoCard({ photo, index, onOpen }) {
     setActive(false);
   };
 
+  // If Google's image host refuses a photo, try the Drive thumbnail link once, then hide it quietly.
   const handleImageError = (e) => {
-    console.error('Image failed to load:', photo.src);
-    e.target.style.display = 'none';
+    const img = e.target;
+    const id = (photo.src || "").match(/\/d\/([-\w]{25,})=/)?.[1];
+    if (id && !img.dataset.retried) {
+      img.dataset.retried = "1";
+      img.src = `https://drive.google.com/thumbnail?id=${id}&sz=w1000`;
+      return;
+    }
+    img.style.display = "none";
   };
 
   return (
@@ -395,13 +407,19 @@ function PhotoCard({ photo, index, onOpen }) {
         onClick={() => onOpen(photo)}
       >
         <div className="photo-img-wrap">
-          <img decoding="async"
-            src={photo.src}
-            alt=""
-            loading={index < 9 ? "eager" : "lazy"}
+          <img decoding="async" referrerPolicy="no-referrer"
+            src={(photo.src || "").replace(/=w1000[-\w]*$/, "=w700-rj-l80")}
+            alt={placementText(photo)}
+            loading={index < 3 ? "eager" : "lazy"}
+            fetchPriority={index === 0 ? "high" : "auto"}
             onError={handleImageError}
           />
-          <div className="card-caption">{photo.name}</div>
+          <div className="card-caption">
+            {photo.name}
+            {(photo.company || photo.role) && (
+              <span className="card-caption-job"> {[photo.company, photo.role].filter(Boolean).join(" · ")}</span>
+            )}
+          </div>
         </div>
       </div>
     </div>
@@ -409,35 +427,36 @@ function PhotoCard({ photo, index, onOpen }) {
 }
 
 // ─── MAIN COMPONENT ───────────────────────────────────────────────────────────
-export default function Placements() {
+export default function Placements({ initialPlacements = null }) {
   const [heroIn, setHeroIn] = useState(false);
   const [modalPhoto, setModalPhoto] = useState(null);
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(
-    () => getPlacementsCache()?.hasMore ?? true
+    initialPlacements ? initialPlacements.hasMore : true
   );
   const [loadingMore, setLoadingMore] = useState(false);
   const loaderRef = useRef(null);
   const fetchingRef = useRef(false);
 
   const [photos, setPhotos] = useState(
-    () => getPlacementsCache()?.photos || []
+    initialPlacements ? initialPlacements.photos : []
   );
 
   useEffect(() => { setTimeout(() => setHeroIn(true), 80); }, []);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const apply = (d) => {
       if (!d) return;
       setPhotos(d.photos || []);
       setHasMore(Boolean(d.hasMore));
     };
 
+    seedPlacements(initialPlacements);
     apply(getPlacementsCache());
     const unsub = subscribePlacements(apply);
     prefetchPlacements().catch(console.error);
     return unsub;
-  }, []);
+  }, [initialPlacements]);
 
   useEffect(() => {
     if (page <= 1) return;

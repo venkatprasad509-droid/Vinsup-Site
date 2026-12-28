@@ -42,6 +42,7 @@ const STATIC_PAGES = {
   "/blog": ["Blog", "blog"],
   "/playbook": ["Playbook", "blog"],
   "/careers": ["Careers", "careers"],
+  "/guides": ["Career Guides", "guide"],
   "/training-institute-in-coimbatore": ["Training Institute in Coimbatore", "landing"],
   "/privacy-policy": ["Privacy Policy", "legal"],
   "/terms": ["Terms", "legal"],
@@ -73,6 +74,7 @@ export function getPageInfo(pathname = "/", courses = []) {
 
   if (path.startsWith("/blog/")) return { page_path: path, page_name: "Blog Post", page_type: "blog" };
   if (path.startsWith("/playbook/")) return { page_path: path, page_name: "Playbook Post", page_type: "blog" };
+  if (path.startsWith("/guides/")) return { page_path: path, page_name: "Career Guide", page_type: "guide" };
   if (path.startsWith("/jobs/") || path.startsWith("/apply/")) return { page_path: path, page_name: "Job", page_type: "careers" };
 
   return { page_path: path, page_name: "Other", page_type: "other" };

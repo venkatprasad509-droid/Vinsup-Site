@@ -1,3 +1,5 @@
+"use client";
+import { CurrentLongDate } from "../components/CurrentDate";
 // PrivacyPolicy.jsx
 import "./PrivacyPolicy.css";
 
@@ -13,11 +15,7 @@ export default function PrivacyPolicy() {
           <p className="last-updated">
             <strong>
               Last Updated:{" "}
-              {new Date().toLocaleDateString("en-IN", {
-                day: "numeric",
-                month: "long",
-                year: "numeric",
-              })}
+              <CurrentLongDate />
             </strong>
           </p>
 

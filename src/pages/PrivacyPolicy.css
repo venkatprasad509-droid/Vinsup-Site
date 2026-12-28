@@ -4,7 +4,7 @@
   min-height: 100vh;
   background: linear-gradient(135deg, #f1f5ff, #eef2ff);
   padding: 60px 20px;
-  font-family: "Poppins", sans-serif;
+  font-family: inherit;
 }
 
 .privacy-container {
