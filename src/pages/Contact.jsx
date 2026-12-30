@@ -146,7 +146,7 @@ export default function Contact() {
  {/* =================================================
           SECTION 8 — Quick Enquiry CTA
       ================================================= */}
-      <section className="ql">
+      <section className="ql contact-quick-enquiry">
         <div className="section-inner">
           <h2 className="section-title">Quick Enquiry</h2>
           <QuickEnquiry formLocation="contact_page" />

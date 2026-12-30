@@ -21,5 +21,7 @@ export default function CourseDetails() {
     return <Navigate to={getCourseRouteHref(course)} replace />;
   }
 
-  return <CourseTemplate key={course.slug} {...course} />;
+  const duration = course.slug === "data-verse-pro" ? "6 Months" : "5 Months";
+
+  return <CourseTemplate key={course.slug} {...course} duration={duration} />;
 }

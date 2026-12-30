@@ -180,7 +180,7 @@ export default function Testimonials() {
       url: v.video_url || "",
       course: (v.course || catKey || "").trim() || "Uncategorized",
     }))
-  ).filter((p) => p.url);
+  ).filter((p) => p.url).reverse();
 
   const courseMatch = (postCourse, filter) => {
     if (filter === "All Courses" || !filter) return true;

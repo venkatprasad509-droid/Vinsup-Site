@@ -732,11 +732,21 @@ section.key-highlights .kh-label {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 12px 14px;
+  width: 100%;
+  height: 64px;
+  padding: 15px 14px;
   border-radius: 12px;
   background: #f5f7fb;
   cursor: pointer;
   transition: all 0.25s ease;
+}
+
+.jrp-step-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .jrp-step:hover {
@@ -1080,17 +1090,12 @@ section .section-inner .section-title {
   }
 
   .jrp-step {
-    padding: 7px 12px;
+    height: 46px;
+    padding: 10px 12px;
     gap: 10px;
     font-size: 15px;
     line-height: 1.25;
     border-radius: 10px;
-  }
-
-  .jrp-step-title {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
 
   .jrp-number {
@@ -1133,7 +1138,7 @@ section .section-inner .section-title {
   .jrp-3col h2.section-title { font-size: clamp(1.4rem, 2.1vw, 2rem); }
   .jrp-grid-3 { margin-top: 12px; }
   .jrp-left { gap: 4px; }
-  .jrp-step { padding: 5px 12px; font-size: 14px; }
+  .jrp-step { height: 42px; padding: 9px 12px; font-size: 14px; }
   .jrp-number { width: 24px; height: 24px; font-size: 12px; }
   .jrp-middle { padding: 14px 20px; }
   .jrp-middle h3 { font-size: 17px; margin-bottom: 6px; }

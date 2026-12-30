@@ -33,12 +33,11 @@ import img6Sm from "../assets/welcome/image6-sm.webp";
 import jobRoleImg from "../assets/jrp/IMG_6329.webp";
 import practicalImg from "../assets/jrp/Practicaltraining.webp";
 import portfolioImg from "../assets/jrp/Portfoliobuilding.webp";
-import softSkillImg from "../assets/jrp/Softskill.webp";
-import mockImg from "../assets/jrp/Mockinterview.webp";
 import placementImg from "../assets/jrp/PlacementAssistance.webp";
+import certificateImg from "../assets/jrp/Practicaltraining.webp";
+import softSkillImg from "../assets/jrp/Softskill.webp";
 import jobSpecificImg from "../assets/jrp/JobspecificTraining.webp";
 import internshipImg from "../assets/jrp/step1.webp";
-import certificateImg from "../assets/jrp/Practicaltraining.webp";
 
 
 
@@ -88,11 +87,9 @@ const WHY_CARDS = [
   { key: "interview", title: "AI Powered MockInterview", text: "Aptitude + soft skills + behavioral rounds practice to improve clarity and confidence." },
 ];
 
-/* ===== Company Logos (25) ===== */
-
-// ✅ Auto-import all company logos (png + jpg + jpeg)
+/* ===== Hiring partner logos ===== */
 const companyImages = import.meta.glob(
-  "../assets/companies/*.webp",
+  "../assets/hiring-partners/*.{png,jpg,jpeg}",
   { eager: true }
 );
 
@@ -280,144 +277,62 @@ export default function Home() {
 
   const steps = [
     {
-      title: "Orientation",
+      title: "Day 0",
       points: [
-        "Welcome to Vinsup and introduction to your mentors and batch",
-        "Walkthrough of the course syllabus, schedule and learning outcomes",
-        "Overview of the 10-step Interview Opportunity Program",
-        "Attendance, assessment and certification guidelines",
-        "Access to the student portal, study material and recorded classes",
-        "Skill assessment to understand your starting level",
-        "Set your career goal and target job role",
-        "Create a personal learning and placement roadmap"
+        "Complete the program orientation and review the training schedule",
+        "Get introduced to the trainers, learning process and course expectations",
+        "Set up the classroom and make sure students can access the required learning resources",
+       
       ],
       image: jobRoleImg
     },
     {
-      title: "Soft Skills and Aptitude Training",
+      title: "Day 1–45",
       points: [
-        "Spoken English and workplace communication sessions",
-        "Vocabulary building and sentence framing practice",
-        "Presentation and public speaking practice",
-        "Group discussion techniques and team communication",
-        "Personality development, grooming and professional etiquette",
-        "Quantitative aptitude with shortcuts and tricks",
-        "Logical reasoning and verbal ability practice",
-        "Timed aptitude tests modelled on company placement rounds"
+        "Attend daily technical sessions covering the selected course modules",
+        "Use daily learning materials and guided practice to reinforce each session",
+        "Complete module-wise MCQ tests to check understanding and identify topics to revisit",
+        "Build mini-projects that apply the concepts and tools covered in each module",
+        "Receive feedback on assessments and mini-project work, with clear improvement guidance",
+        "Maintain an individual student profile with learning progress and assessment outcomes"
       ],
       image: softSkillImg
     },
     {
-      title: "Job Specific Training",
+      title: "Day 46–50 ",
       points: [
-        "Identify the right job role for each student",
-        "Learn the exact tools and technologies that role demands",
-        "Understand what hiring companies expect from freshers",
-        "Role-specific technical concepts with hands-on practice",
-        "Real-world case studies and industry use cases",
-        "Practice role-specific technical questions",
-        "Weekly module tests to track progress",
-        "Stay updated with current industry and AI trends"
+        "Create and complete profiles on technical platforms relevant to the chosen domain",
+        "Explore domain-specific AI tools and practise applying them to relevant tasks",
+        "Develop Capstone 1 by applying course concepts to a practical project",
+        
       ],
       image: jobSpecificImg
     },
     {
-      title: "Project Building",
+      title: "Day 51–60",
       points: [
-        "Mini projects at the end of every module",
-        "Choose a capstone project aligned to your target role",
-        "Plan requirements, features and milestones",
-        "Build with real datasets, tools and frameworks",
-        "Use Git and GitHub to manage your work",
-        "Mentor code and design reviews with feedback",
-        "Test, deploy or publish the finished project",
-        "Present the project and explain your decisions"
+        "Build and complete Capstone 2 as a separate project deliverable",
+        "Prepare and present the project, explaining its approach and outcome"
       ],
       image: practicalImg
     },
     {
-      title: "Portfolio Building",
+      title: "Day 61–90",
       points: [
-        "Publish your projects on GitHub, Behance or a personal site",
-        "Build your profile on the Vinsup student portfolio portal",
-        "Write clear case studies for every major project",
-        "Showcase skills, tools, certificates and badges",
-        "Optimise your LinkedIn profile for recruiters",
-        "Add live demo links and project screenshots",
-        "Mentor review to make the portfolio recruiter-ready",
-        "Link your portfolio from your resume and job applications"
+        "Complete one free online course with a duration of more than 8 hours, or two courses with a duration of 4 hours each",
+        "For programming courses, prepare for and complete the relevant test certifications",
+        "Add completed courses and certifications to the student's learning profile"
       ],
       image: portfolioImg
     },
     {
-      title: "Internship",
+      title: "Day 91–120",
       points: [
-        "Guaranteed internship after course completion",
-        "Work on live projects with real requirements",
-        "Follow real team workflows, tasks and deadlines",
-        "Daily or weekly task reviews with mentors",
-        "Gain hands-on experience with industry tools",
-        "Document your internship work for your portfolio",
-        "Earn an internship certificate on completion",
-        "Turn internship work into strong interview talking points"
+        "Participate in three mock interviews to practise interview readiness",
+        "Record interview evaluations, feedback and areas for improvement",
+        "Track the student's placement qualification status based on interview performance"
       ],
       image: internshipImg
-    },
-    {
-      title: "Interview Preparation",
-      points: [
-        "Company-wise interview patterns and question banks",
-        "Technical interview questions for your job role",
-        "HR questions: introduction, strengths, career goals",
-        "Explaining your projects clearly and confidently",
-        "Aptitude and written test practice rounds",
-        "Group discussion and communication rounds",
-        "Body language, eye contact and interview etiquette",
-        "Research the company before every interview"
-      ],
-      image: mockImg
-    },
-    {
-      title: "AI Mock Interview and Resume",
-      points: [
-        "Build an ATS-friendly resume for your target role",
-        "Improve resume keywords and project descriptions",
-        "AI-generated questions tailored to your role and resume",
-        "AI-supported HR and technical mock interviews",
-        "Instant feedback on answer clarity and relevance",
-        "Mentor-led panel and one-on-one mock interviews",
-        "Practice again using feedback from each round",
-        "Track your interview readiness score"
-      ],
-      image: practicalImg
-    },
-    {
-      title: "Add on Certificate",
-      points: [
-        "Vinsup course completion certificate",
-        "Vinsup internship certificate",
-        "Guidance to earn free industry certifications for your role",
-        "Examples: IBM, Kaggle, freeCodeCamp, HubSpot and Google",
-        "Support while preparing for certification assessments",
-        "Add certificates to your resume and LinkedIn profile",
-        "Showcase certificates alongside your portfolio projects",
-        "Stand out to recruiters with verified credentials"
-      ],
-      image: certificateImg
-    },
-    {
-      title: "Guaranteed Interviews",
-      points: [
-        "Profile shared with Vinsup hiring partners",
-        "Regular job opening alerts matched to your role",
-        "Guaranteed interview opportunities with partner companies",
-        "Interview scheduling and coordination support",
-        "Pre-interview briefing for each company",
-        "Feedback after every interview to improve the next one",
-        "Support with offer letters and the joining process",
-        "Continued placement assistance until you are placed"
-      ],
-      image: placementImg
     }
   ];
 
@@ -621,7 +536,7 @@ export default function Home() {
               <span className="why-label">Affordable pricing</span>
               <p>
                 Most institutes charge a premium fee for tech skills, but we don’t.
-                At 19999, we make quality education accessible to everyone in Coimbatore.
+                At 35000, we make quality education accessible to everyone in Coimbatore.
               </p>
             </div>
 
@@ -636,7 +551,7 @@ export default function Home() {
             <div className="why-item">
               <span className="why-label">For the ambitious</span>
               <p>
-                Advanced tracks like Data Verse Pro and Full Stack Development at 40000,
+                Advanced tracks like Data Science with GenAI and Full Stack Development at 40000,
                 delivering top-tier training without leaving your city.
               </p>
             </div>
@@ -720,7 +635,7 @@ export default function Home() {
           What We Follow — <span>Interview Opportunity Program</span>
         </h2>
         <p className="section-sub">
-          Your dream job is just <b>10 steps</b> away with Vinsup Skill Academy!
+          Your training journey unfolds across <b>6 phases</b> with Vinsup Skill Academy!
         </p>
 
 

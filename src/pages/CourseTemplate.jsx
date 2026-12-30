@@ -3,6 +3,7 @@ import React, { useState, useEffect, useRef } from "react";
 import {
   FaClock,
   FaBook,
+  FaPlayCircle,
   FaLaptopHouse,
   FaLanguage,
   FaStar,
@@ -48,6 +49,7 @@ export default function CourseTemplate({
   hours,
   mode,
   language,
+  sessionFormat = "Live and Recorded",
   rating = "4.8 / 5",
   students = "3000+ Learners",
 
@@ -103,7 +105,7 @@ const [openIndex, setOpenIndex] = useState(null);
 const ref = useRef(null);
 
 const companyImages = import.meta.glob(
-  "../assets/companies/*.webp",
+  "../assets/hiring-partners/*.{png,jpg,jpeg}",
   { eager: true }
 );
 
@@ -194,6 +196,7 @@ useEffect(() => {
         {hours && <span><FaBook /> {hours}+ Hours</span>}
         {mode && <span><FaLaptopHouse /> {mode}</span>}
         {language && <span><FaLanguage /> {language}</span>}
+        {sessionFormat && <span><FaPlayCircle /> {sessionFormat}</span>}
       </div>
 
       {/* CTA */}

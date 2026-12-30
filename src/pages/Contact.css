@@ -11,6 +11,21 @@
   margin: 0 auto;
 }
 
+.contact-quick-enquiry .qe-full-card {
+  width: 100%;
+  max-width: 760px;
+  box-sizing: border-box;
+  margin: 0 auto;
+}
+
+.contact-quick-enquiry .qe-actions .btn-primary {
+  flex: 0 1 240px;
+}
+
+.contact-quick-enquiry .qe-actions {
+  justify-content: center;
+}
+
 /* -----------------------------------------------------
     HEADING STYLES (Same as your Home.jsx)
 ----------------------------------------------------- */
